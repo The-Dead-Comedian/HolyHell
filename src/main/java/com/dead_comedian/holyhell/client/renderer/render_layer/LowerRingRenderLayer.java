@@ -47,6 +47,7 @@ public class LowerRingRenderLayer<T extends LivingEntity> extends RenderLayer<T,
         return TEXTURE;
     }
 
+
     @Override
     public void render(PoseStack poseStack, MultiBufferSource vertexConsumerProvider, int i, T livingEntity, float f, float g, float h, float j, float k, float l) {
         VertexConsumer vertexConsumer = vertexConsumerProvider.getBuffer(RenderType.entityCutoutNoCull(TEXTURE));
@@ -63,16 +64,28 @@ public class LowerRingRenderLayer<T extends LivingEntity> extends RenderLayer<T,
             poseStack.pushPose();
             float n = j * (float) (-11);
             poseStack.mulPose(Axis.YP.rotationDegrees(-n));
-            this.bb_main1.render(poseStack, vertexConsumer, i, OverlayTexture.NO_OVERLAY);
+
+            this.bb_main1.render(poseStack, vertexConsumer, -1572864, OverlayTexture.NO_OVERLAY);
             poseStack.popPose();
 
             poseStack.pushPose();
             poseStack.mulPose(Axis.YP.rotationDegrees(n));
-            this.bb_main.render(poseStack, vertexConsumer, i, OverlayTexture.NO_OVERLAY);
+            this.bb_main.render(poseStack, vertexConsumer, -1572864, OverlayTexture.NO_OVERLAY);
             poseStack.popPose();
 
-        }
-        else if (livingEntity.getData(HolyHellAttachments.RENDER_RINGS_BREAK)) {
+
+            poseStack.pushPose();
+            float n1 = j * (float) (-11);
+            poseStack.mulPose(Axis.YP.rotationDegrees(-n1));
+            this.bb_main1.render(poseStack, vertexConsumerProvider.getBuffer(RenderType.eyes(TEXTURE)), 1572864, OverlayTexture.NO_OVERLAY);
+            poseStack.popPose();
+
+            poseStack.pushPose();
+            poseStack.mulPose(Axis.YP.rotationDegrees(n1));
+            this.bb_main.render(poseStack, vertexConsumerProvider.getBuffer(RenderType.eyes(TEXTURE)), 1572864, OverlayTexture.NO_OVERLAY);
+            poseStack.popPose();
+
+        } else if (livingEntity.getData(HolyHellAttachments.RENDER_RINGS_BREAK)) {
             counter++;
             if (counter <= 80) {
                 if (ClientConfig.RING_SIZE != null) {
@@ -96,6 +109,23 @@ public class LowerRingRenderLayer<T extends LivingEntity> extends RenderLayer<T,
                 poseStack.translate(0, -0.4, 0);
                 poseStack.mulPose(Axis.YP.rotationDegrees(n));
                 this.bb_main.render(poseStack, vertexConsumer, -1572864, OverlayTexture.NO_OVERLAY);
+                poseStack.popPose();
+
+
+                poseStack.pushPose();
+
+                poseStack.scale(size, 1, size);
+                poseStack.translate(0, -0.6, 0);
+                float n1 = j * (float) (-11);
+                poseStack.mulPose(Axis.YP.rotationDegrees(-n1));
+                this.bb_main1.render(poseStack, vertexConsumerProvider.getBuffer(RenderType.eyes(TEXTURE)), 1572864, OverlayTexture.NO_OVERLAY);
+                poseStack.popPose();
+
+                poseStack.pushPose();
+                poseStack.scale(size, 1, size);
+                poseStack.translate(0, -0.4, 0);
+                poseStack.mulPose(Axis.YP.rotationDegrees(n1));
+                this.bb_main.render(poseStack, vertexConsumerProvider.getBuffer(RenderType.eyes(TEXTURE)), 1572864, OverlayTexture.NO_OVERLAY);
                 poseStack.popPose();
 
             } else {
