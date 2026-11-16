@@ -26,15 +26,17 @@ public class DesperationAttack extends Behavior<AllSeerEntity> {
     @Override
     protected boolean checkExtraStartConditions(ServerLevel level, AllSeerEntity owner) {
 
-        return owner.getShield() <= 0;
+        return owner.getBrain().getMemory(HolyHellMemoryModules.ATTACK_INDEX.get()).isPresent() &&
+                owner.getBrain().getMemory(HolyHellMemoryModules.ATTACK_INDEX.get()).get() == 3 && owner.isViolent();
     }
+
+    private boolean spawned = false;
 
     @Override
     protected void start(ServerLevel level, AllSeerEntity owner, long gameTime) {
         super.start(level, owner, gameTime);
+        spawned = false;
     }
-
-    boolean a = true;
 
     @Override
     protected boolean canStillUse(ServerLevel level, AllSeerEntity owner, long gameTime) {
@@ -44,39 +46,26 @@ public class DesperationAttack extends Behavior<AllSeerEntity> {
     @Override
     protected void tick(ServerLevel level, AllSeerEntity owner, long gameTime) {
         super.tick(level, owner, gameTime);
+        if (spawned) return;
 
-        List<Player> players = owner.getBrain().getMemory(MemoryModuleType.NEAREST_PLAYERS).get();
-        if (!players.isEmpty()) {
+        List<Player> players = owner.getBrain().getMemory(MemoryModuleType.NEAREST_PLAYERS).orElse(List.of());
+        if (players.isEmpty()) return;
 
+        int phase = owner.getBrain().getMemory(HolyHellMemoryModules.PHASE.get()).orElse(1);
+        int beamCount = 4 * phase;
+        double radius = 4.0;
+        double waveOffset = Math.PI / beamCount;
 
-            for (Player player : players) {
-                int phase = owner.getBrain().getMemory(HolyHellMemoryModules.PHASE.get()).orElse(1);
-                int beamCount = 4 * phase;
-                double radius = 2.0;
-
-                double waveOffset = (Math.PI / beamCount);
-
-                if (a) {
-                    for (int j = 0; j < beamCount; j++) {
-                        double angle = (Math.PI * 2 / beamCount) * j + waveOffset;
-
-                        double x = player.getX() + Math.cos(angle) * radius;
-                        double z = player.getZ() + Math.sin(angle) * radius;
-
-                        owner.getBrain().setMemory(ARROWS_SUMMONED.get(), beamCount);
-
-                        LightArrowEntity beam = new LightArrowEntity(HolyHellEntities.LIGHT_ARROW.get(), level, player, angle, j);
-                        beam.moveTo(x, player.getEyeY(), z, 0, 0);
-                        level.addFreshEntity(beam);
-
-                        if (j == beamCount - 1) {
-                            a = false;
-                        }
-
-                    }
-                }
+        for (Player player : players) {
+            for (int j = 0; j < beamCount; j++) {
+                double angle = (Math.PI * 2 / beamCount) * j + waveOffset;
+                LightArrowEntity beam = new LightArrowEntity(HolyHellEntities.LIGHT_ARROW.get(), level, player, angle, j);
+                beam.moveTo(player.getX() + Math.cos(angle) * radius, player.getEyeY(),
+                        player.getZ() + Math.sin(angle) * radius, 0, 0);
+                level.addFreshEntity(beam);
             }
         }
+        spawned = true;
     }
 
     @Override
@@ -86,14 +75,12 @@ public class DesperationAttack extends Behavior<AllSeerEntity> {
         Brain<AllSeerEntity> brain = entity.getBrain();
 
         if (brain.getMemory(HolyHellMemoryModules.ATTACK_INDEX.get()).isPresent() &&
-                brain.getMemory(HolyHellMemoryModules.ATTACK_INDEX.get()).get() == 1 &&
+                brain.getMemory(HolyHellMemoryModules.ATTACK_INDEX.get()).get() == 3 &&
                 brain.getMemory(HolyHellMemoryModules.ENERGY.get()).isPresent()) {
 
-            a = true;
-//            brain.eraseMemory(HolyHellMemoryModules.ATTACK_INDEX.get());
-            int i = brain.getMemory(HolyHellMemoryModules.ENERGY.get()).get() - 1;
-            brain.setMemory(HolyHellMemoryModules.ENERGY.get(), i);
-            brain.setMemory(HolyHellMemoryModules.ATTACK_INDEX.get(), 100);
+            brain.eraseMemory(HolyHellMemoryModules.ATTACK_INDEX.get());
+            brain.eraseMemory(HolyHellMemoryModules.ENERGY.get());
+
         }
     }
 }

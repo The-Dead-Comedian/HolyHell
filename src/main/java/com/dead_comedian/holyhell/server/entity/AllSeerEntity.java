@@ -36,6 +36,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.fluids.FluidType;
 
+import java.util.Comparator;
 import java.util.List;
 
 public class AllSeerEntity extends Monster {
@@ -46,16 +47,6 @@ public class AllSeerEntity extends Monster {
 
     private static final EntityDataAccessor<Float> SHIELD =
             SynchedEntityData.defineId(AllSeerEntity.class, EntityDataSerializers.FLOAT);
-
-    private int timeHit = 0;
-
-    public int getTimeHit() {
-        return timeHit;
-    }
-
-    public void setTimeHit(int timeHit) {
-        this.timeHit = timeHit;
-    }
 
     private int shieldRechargeTimer = 200;
 
@@ -228,44 +219,28 @@ public class AllSeerEntity extends Monster {
 
     @Override
     public boolean hurt(DamageSource source, float amount) {
-        if (source.getEntity() instanceof Player player && player.isCreative()) {
-            return super.hurt(source, amount);
-        }
+        boolean creative = source.getEntity() instanceof Player p && p.isCreative();
 
-        if (getShield() > 0 && source.getDirectEntity() instanceof AngelProjectileEntity) {
-            this.setShield(this.getShield() - amount);
-            return false;
-        } else if (getShield() > 0 && !(source.getDirectEntity() instanceof AngelProjectileEntity)) {
-            return false;
-        } else if (getShield() <= 0) {
-
-            int phase = this.getBrain().getMemory(HolyHellMemoryModules.PHASE.get()).orElse(1);
-            int beamCount = 4 * phase;
-
-            this.setTimeHit(this.getTimeHit() + 1);
-
-            AABB aabb = new AABB(this.getX() - 20,
-                    this.getY() - 20,
-                    this.getZ() - 20,
-                    this.getX() + 20,
-                    this.getY() + 20,
-                    this.getZ() + 20);
-
-            List<Entity> list = this.level().getEntities(this, aabb);
-
-            for (Entity entity : list) {
-                if (entity instanceof LightArrowEntity lightArrowEntity) {
-                    if (getTimeHit() % beamCount == lightArrowEntity.getIndex()) {
-                        lightArrowEntity.discard();
-                    }
-                }
+        if (!creative) {
+            if (getShield() > 0 && source.getDirectEntity() instanceof Player) {
+                this.setShield(this.getShield() - amount);
+                return false;
             }
-
-            return super.hurt(source, amount);
-
+            if (getShield() > 0 && source.getDirectEntity() instanceof AngelProjectileEntity) {
+                return false;
+            }
         }
 
-        return super.hurt(source, amount);
+        boolean result = super.hurt(source, amount);
+
+        if (result && !this.level().isClientSide && (creative || getShield() <= 0)) {
+            this.level().getEntitiesOfClass(LightArrowEntity.class,
+                            this.getBoundingBox().inflate(40),
+                            a -> a.isAlive() && a.getSagnant())
+                    .stream()
+                    .forEach(Entity::discard);
+        }
+        return result;
     }
 
     public static AttributeSupplier.Builder createAttributes() {
@@ -296,4 +271,5 @@ public class AllSeerEntity extends Monster {
         this.bossEvent.setProgress(this.getHealth() / this.getMaxHealth());
 
     }
+
 }

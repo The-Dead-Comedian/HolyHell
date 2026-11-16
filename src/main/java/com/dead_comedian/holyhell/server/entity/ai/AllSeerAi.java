@@ -75,9 +75,11 @@ public class AllSeerAi {
                 Activity.IDLE,
                 0,
                 ImmutableList.of(
+                        new DesperationAttack(),
                         new SpawnAngelAttack(),
-                        new DesperationAttack()
-                )
+                        new SpearAttack(),
+                        new BeamAttack()
+                        )
         );
 
     }

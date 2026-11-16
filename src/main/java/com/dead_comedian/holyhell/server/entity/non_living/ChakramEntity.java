@@ -177,7 +177,7 @@ public class ChakramEntity extends AbstractArrow {
 
         for (int i = 0; i < 4; i++) {
             Vec3 n = new Vec3(face.getStepX(), face.getStepY(), face.getStepZ());
-            vel = vel.subtract(n.scale(2 * vel.dot(n)));
+            vel = vel.subtract(n.scale(1.7 * vel.dot(n)));
             pos = pos.add(n.scale(0.05));
 
             BlockHitResult next = this.level().clip(new ClipContext(

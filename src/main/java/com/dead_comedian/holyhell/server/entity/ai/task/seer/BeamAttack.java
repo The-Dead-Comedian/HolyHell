@@ -24,7 +24,8 @@ public class BeamAttack extends Behavior<AllSeerEntity> {
     protected boolean checkExtraStartConditions(ServerLevel level, AllSeerEntity owner) {
 
         return owner.getBrain().getMemory(HolyHellMemoryModules.ATTACK_INDEX.get()).isPresent() &&
-                owner.getBrain().getMemory(HolyHellMemoryModules.ATTACK_INDEX.get()).get() == 1;
+                owner.getBrain().getMemory(HolyHellMemoryModules.ATTACK_INDEX.get()).get() == 1 &&
+                owner.isViolent();
     }
 
     private int wave;
@@ -47,7 +48,7 @@ public class BeamAttack extends Behavior<AllSeerEntity> {
 
     @Override
     protected boolean canStillUse(ServerLevel level, AllSeerEntity owner, long gameTime) {
-        return wave < totalWaves;
+        return wave < totalWaves && owner.isViolent();
     }
 
     @Override
@@ -97,10 +98,11 @@ public class BeamAttack extends Behavior<AllSeerEntity> {
         if (brain.getMemory(HolyHellMemoryModules.ATTACK_INDEX.get()).isPresent() &&
                 brain.getMemory(HolyHellMemoryModules.ATTACK_INDEX.get()).get() == 1 &&
                 brain.getMemory(HolyHellMemoryModules.ENERGY.get()).isPresent()) {
-//            brain.eraseMemory(HolyHellMemoryModules.ATTACK_INDEX.get());
+
+            brain.eraseMemory(HolyHellMemoryModules.ATTACK_INDEX.get());
             int i = brain.getMemory(HolyHellMemoryModules.ENERGY.get()).get() - 1;
             brain.setMemory(HolyHellMemoryModules.ENERGY.get(), i);
-            brain.setMemory(HolyHellMemoryModules.ATTACK_INDEX.get(), 100);
+
         }
     }
 }

@@ -33,7 +33,8 @@ import javax.annotation.Nullable;
 import java.util.UUID;
 
 public class LightArrowEntity extends Projectile {
-
+    private static final double SPEED = 1.0;
+    private int flightTicks = 0;
 
     private static final EntityDataAccessor<Boolean> STAGNANT = SynchedEntityData.defineId(LightArrowEntity.class, EntityDataSerializers.BOOLEAN);
 
@@ -43,8 +44,6 @@ public class LightArrowEntity extends Projectile {
 
     public LightArrowEntity(EntityType<LightArrowEntity> judgementSpearEntityEntityType, Level level, Player target, double angle, int index) {
         super(judgementSpearEntityEntityType, level);
-
-        this.index = index;
         this.angle = angle;
         this.setTargetId(target.getUUID());
     }
@@ -59,11 +58,7 @@ public class LightArrowEntity extends Projectile {
 
 
     private double angle = 0;
-    private int index = 0;
 
-    public int getIndex() {
-        return index;
-    }
 
     @Nullable
     private UUID targetId;
@@ -130,11 +125,6 @@ public class LightArrowEntity extends Projectile {
     }
 
     @Override
-    protected boolean canHitEntity(Entity target) {
-        return true;
-    }
-
-    @Override
     public boolean hurt(DamageSource source, float amount) {
         if (!this.level().isClientSide) {
             this.playSound(SoundEvents.SHULKER_BULLET_HURT, 1.0F, 1.0F);
@@ -152,35 +142,53 @@ public class LightArrowEntity extends Projectile {
 
     @Override
     public void tick() {
-
         super.tick();
 
         if (!this.level().isClientSide) {
             if (stagnantTicks > 0) {
                 stagnantTicks--;
                 if (stagnantTicks == 0) {
-                    this.setDeltaMovement(new Vec3(-Math.cos(angle) * 2, -0.2, -Math.sin(angle) * 2));
+                    Player p = targetId != null ? this.level().getPlayerByUUID(targetId) : null;
+                    Vec3 dir = (p != null)
+                            ? p.getEyePosition().subtract(this.position()).normalize()
+                            : new Vec3(-Math.cos(angle), 0, -Math.sin(angle));
+                    this.setDeltaMovement(dir.scale(SPEED));
                     this.hasImpulse = true;
                 }
-
-
             }
             this.setStagnant(stagnantTicks > 0);
         }
 
-        if (getTargetId() != null) {
-            Player player = this.level().getPlayerByUUID(targetId);
-            if (player != null) {
-
-                double x = player.getX() + Math.cos(angle) * 2;
-                double z = player.getZ() + Math.sin(angle) * 2;
-                this.moveTo(x, player.getEyeY(), z, 0, 0);
-
-                this.setYRot((float) (90f + Math.toDegrees(angle)));
-
+        if (this.getSagnant()) {
+            if (!this.level().isClientSide && getTargetId() != null) {
+                Player player = this.level().getPlayerByUUID(targetId);
+                if (player != null) {
+                    double x = player.getX() + Math.cos(angle) * 4;
+                    double z = player.getZ() + Math.sin(angle) * 4;
+                    this.moveTo(x, player.getEyeY(), z, 0, 0);
+                    this.setYRot((float) (90f + Math.toDegrees(angle)));
+                }
             }
-
+        } else {
+            if (!this.level().isClientSide) {
+                if (++flightTicks > 100) {
+                    this.discard();
+                    return;
+                }
+                HitResult hit = ProjectileUtil.getHitResultOnMoveVector(this, this::canHitEntity);
+                if (hit.getType() != HitResult.Type.MISS) {
+                    this.onHit(hit);
+                    if (this.isRemoved()) return;
+                }
+            }
+            Vec3 d = this.getDeltaMovement();
+            this.setPos(this.getX() + d.x, this.getY() + d.y, this.getZ() + d.z);
         }
+    }
+
+    @Override
+    protected boolean canHitEntity(Entity target) {
+        return target instanceof Player p && p.isAlive() && !p.isSpectator();
     }
 
     @Override

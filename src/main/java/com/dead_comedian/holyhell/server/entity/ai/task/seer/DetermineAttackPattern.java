@@ -23,16 +23,21 @@ public class DetermineAttackPattern extends Behavior<AllSeerEntity> {
 
         1 - Beam attack
         2 - Spear attack
-        3 - Desperation attack
-        4 - Guardian beam
+        3 - Guardian beam
+        4 - Desperation attack
 
-       5 - Spawn Mobs
+        5 - Spawn Mobs
 
      */
 
     @Override
+    protected boolean checkExtraStartConditions(ServerLevel level, AllSeerEntity owner) {
+        return super.checkExtraStartConditions(level, owner) && owner.isViolent();
+    }
+
+    @Override
     protected boolean canStillUse(ServerLevel level, AllSeerEntity entity, long gameTime) {
-        return true;
+        return entity.isViolent();
     }
 
     @Override
@@ -56,11 +61,9 @@ public class DetermineAttackPattern extends Behavior<AllSeerEntity> {
                 kewldown--;
             } else {
                 if (brain.getMemory(HolyHellMemoryModules.ENERGY.get()).get() > 0) {
-                    brain.setMemory(HolyHellMemoryModules.ATTACK_INDEX.get(), 5);
+                    brain.setMemory(HolyHellMemoryModules.ATTACK_INDEX.get(), level.random.nextInt(1, 3));
                 } else {
-                    if (owner.getShield() > 0) {
-                        brain.setMemory(HolyHellMemoryModules.ATTACK_INDEX.get(), 5);
-                    }
+                    brain.setMemory(HolyHellMemoryModules.ATTACK_INDEX.get(), 5);
                 }
                 if (owner.getShield() <= 0) {
                     brain.setMemory(HolyHellMemoryModules.ATTACK_INDEX.get(), 3);

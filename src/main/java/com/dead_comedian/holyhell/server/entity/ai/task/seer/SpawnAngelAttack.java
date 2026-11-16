@@ -29,12 +29,13 @@ public class SpawnAngelAttack extends Behavior<AllSeerEntity> {
     protected boolean checkExtraStartConditions(ServerLevel level, AllSeerEntity owner) {
 
         return owner.getBrain().getMemory(HolyHellMemoryModules.ATTACK_INDEX.get()).isPresent() &&
-                owner.getBrain().getMemory(HolyHellMemoryModules.ATTACK_INDEX.get()).get() == 5;
+                owner.getBrain().getMemory(HolyHellMemoryModules.ATTACK_INDEX.get()).get() == 5 &&
+                owner.isViolent();
     }
 
     @Override
     protected boolean canStillUse(ServerLevel level, AllSeerEntity entity, long gameTime) {
-        return a;
+        return a && entity.isViolent();
     }
 
     boolean a = true;
@@ -62,6 +63,10 @@ public class SpawnAngelAttack extends Behavior<AllSeerEntity> {
                     a = false;
                 }
             }
+
+            if (mobs.isEmpty() && c) {
+                owner.getBrain().setMemory(HolyHellMemoryModules.ENERGY.get(), 7 + owner.getBrain().getMemory(HolyHellMemoryModules.PHASE.get()).get());
+            }
         }
 
 
@@ -74,12 +79,10 @@ public class SpawnAngelAttack extends Behavior<AllSeerEntity> {
         Brain<AllSeerEntity> brain = entity.getBrain();
 
         if (brain.getMemory(HolyHellMemoryModules.ATTACK_INDEX.get()).isPresent() &&
-                brain.getMemory(HolyHellMemoryModules.ATTACK_INDEX.get()).get() == 5 &&
-                brain.getMemory(HolyHellMemoryModules.ENERGY.get()).isPresent()) {
-//            brain.eraseMemory(HolyHellMemoryModules.ATTACK_INDEX.get());
-            int i = brain.getMemory(HolyHellMemoryModules.ENERGY.get()).get() - 1;
-            brain.setMemory(HolyHellMemoryModules.ENERGY.get(), i);
-            brain.setMemory(HolyHellMemoryModules.ATTACK_INDEX.get(), 100);
+                brain.getMemory(HolyHellMemoryModules.ATTACK_INDEX.get()).get() == 5) {
+
+            brain.eraseMemory(HolyHellMemoryModules.ATTACK_INDEX.get());
+
         }
     }
 }
