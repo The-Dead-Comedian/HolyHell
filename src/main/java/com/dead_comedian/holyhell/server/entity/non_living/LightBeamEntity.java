@@ -8,6 +8,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -16,6 +17,8 @@ import java.util.List;
 
 public class LightBeamEntity extends Entity {
     AllSeerEntity creator;
+
+    private int startCooldown = 30;
 
     public LightBeamEntity(EntityType<? extends Entity> entityType, Level level) {
         super(entityType, level);
@@ -46,30 +49,32 @@ public class LightBeamEntity extends Entity {
     @Override
     public void tick() {
         super.tick();
+        if (startCooldown-- <= 0) {
 
-        this.setPos(this.getX() + this.getDeltaMovement().x,
-                this.getY() + this.getDeltaMovement().y,
-                this.getZ() + this.getDeltaMovement().z);
+            this.setPos(this.getX() + this.getDeltaMovement().x,
+                    this.getY() + this.getDeltaMovement().y,
+                    this.getZ() + this.getDeltaMovement().z);
 
-        if (this.level().isClientSide) return;
+            if (this.level().isClientSide) return;
 
-        if (this.tickCount > 100) {
-            this.discard();
-            return;
-        }
+            if (this.tickCount > 100) {
+                this.discard();
+                return;
+            }
 
 
-        AABB aabb = new AABB(this.getX() - 1, this.getY() - 1, this.getZ() - 1, this.getX() + 1, this.getY() + 7, this.getZ() + 1);
-        List<Entity> list = this.level().getEntities(this, aabb, (entity) -> !(entity instanceof AllSeerEntity));
+            AABB aabb = new AABB(this.getX() - 1, this.getY() - 1, this.getZ() - 1, this.getX() + 1, this.getY() + 7, this.getZ() + 1);
+            List<Entity> list = this.level().getEntities(this, aabb, (entity) -> !(entity instanceof AllSeerEntity));
 
-        for (Entity entity : list) {
-            if (entity instanceof LivingEntity livingEntity) {
-                if (livingEntity.getBoundingBox().intersects(this.getBoundingBox())) {
-                    livingEntity.hurt(this.level().damageSources().indirectMagic(this, creator), 10);
-                    this.discard();
+            for (Entity entity : list) {
+                if (entity instanceof Player livingEntity) {
+                    if (livingEntity.getBoundingBox().intersects(this.getBoundingBox())) {
+                        livingEntity.hurt(this.level().damageSources().indirectMagic(this, creator), 10);
+                        this.discard();
+                    }
                 }
             }
-        }
 
+        }
     }
 }

@@ -171,6 +171,9 @@ public class JudgementSpearEntity extends Projectile {
                 if (stagnantTicks == 0) {
                     this.setDeltaMovement(0, 1.2, 0);
                     this.hasImpulse = true;
+                } else {
+                    this.setDeltaMovement(0, 0.2, 0);
+                    this.hasImpulse = false;
                 }
             } else if (riseTicks > 0) {
                 riseTicks--;
@@ -240,15 +243,16 @@ public class JudgementSpearEntity extends Projectile {
                 this.hitTargetOrDeflectSelf(hitResult);
             }
         }
+        if (stagnantTicks <= 0) {
+            this.checkInsideBlocks();
+            Vec3 dm = this.getDeltaMovement();
+            this.setPos(this.getX() + dm.x, this.getY() + dm.y, this.getZ() + dm.z);
+            ProjectileUtil.rotateTowardsMovement(this, 1);
 
-        this.checkInsideBlocks();
-        Vec3 dm = this.getDeltaMovement();
-        this.setPos(this.getX() + dm.x, this.getY() + dm.y, this.getZ() + dm.z);
-        ProjectileUtil.rotateTowardsMovement(this, 1);
-
-        if (this.level().isClientSide) {
-            this.level().addParticle(HolyHellParticles.FIREBALL_TRAIL.get(),
-                    this.getX(), this.getY(), this.getZ(), 0, 0, 0);
+            if (this.level().isClientSide) {
+                this.level().addParticle(HolyHellParticles.FIREBALL_TRAIL.get(),
+                        this.getX(), this.getY(), this.getZ(), 0, 0, 0);
+            }
         }
     }
 

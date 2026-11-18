@@ -58,6 +58,7 @@ public class SpearAttack extends Behavior<AllSeerEntity> {
                         leftProjectile.setTargetId(owner.level().getNearestPlayer(leftProjectile.getX(), leftProjectile.getY(), leftProjectile.getZ(), 100, false).getUUID());
                     }
 
+
                     level.addFreshEntity(leftProjectile);
                 }
             }
@@ -81,13 +82,23 @@ public class SpearAttack extends Behavior<AllSeerEntity> {
         Brain<AllSeerEntity> brain = entity.getBrain();
 
         if (brain.getMemory(HolyHellMemoryModules.ATTACK_INDEX.get()).isPresent() &&
-                brain.getMemory(HolyHellMemoryModules.ATTACK_INDEX.get()).get() == 2 &&
-                brain.getMemory(HolyHellMemoryModules.ENERGY.get()).isPresent()) {
+                brain.getMemory(HolyHellMemoryModules.ATTACK_INDEX.get()).get() == 2) {
 
             brain.eraseMemory(HolyHellMemoryModules.ATTACK_INDEX.get());
+
+
+        }
+    }
+
+
+    @Override
+    protected void start(ServerLevel level, AllSeerEntity entity, long gameTime) {
+        super.start(level, entity, gameTime);
+
+        Brain<AllSeerEntity> brain = entity.getBrain();
+        if (brain.getMemory(HolyHellMemoryModules.ENERGY.get()).isPresent()){
             int i = brain.getMemory(HolyHellMemoryModules.ENERGY.get()).get() - 1;
             brain.setMemory(HolyHellMemoryModules.ENERGY.get(), i);
-
         }
     }
 }

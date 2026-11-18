@@ -44,6 +44,12 @@ public class BeamAttack extends Behavior<AllSeerEntity> {
         wave = 0;
         totalWaves = phase + 2;
         counter = 0;
+
+        Brain<AllSeerEntity> brain = owner.getBrain();
+        if (brain.getMemory(HolyHellMemoryModules.ENERGY.get()).isPresent()) {
+            int i = brain.getMemory(HolyHellMemoryModules.ENERGY.get()).get() - 1;
+            brain.setMemory(HolyHellMemoryModules.ENERGY.get(), i);
+        }
     }
 
     @Override
@@ -89,6 +95,7 @@ public class BeamAttack extends Behavior<AllSeerEntity> {
         counter = cooldownFor(phase);
     }
 
+
     @Override
     protected void stop(ServerLevel level, AllSeerEntity entity, long gameTime) {
         super.stop(level, entity, gameTime);
@@ -96,12 +103,9 @@ public class BeamAttack extends Behavior<AllSeerEntity> {
         Brain<AllSeerEntity> brain = entity.getBrain();
 
         if (brain.getMemory(HolyHellMemoryModules.ATTACK_INDEX.get()).isPresent() &&
-                brain.getMemory(HolyHellMemoryModules.ATTACK_INDEX.get()).get() == 1 &&
-                brain.getMemory(HolyHellMemoryModules.ENERGY.get()).isPresent()) {
+                brain.getMemory(HolyHellMemoryModules.ATTACK_INDEX.get()).get() == 1) {
 
             brain.eraseMemory(HolyHellMemoryModules.ATTACK_INDEX.get());
-            int i = brain.getMemory(HolyHellMemoryModules.ENERGY.get()).get() - 1;
-            brain.setMemory(HolyHellMemoryModules.ENERGY.get(), i);
 
         }
     }
