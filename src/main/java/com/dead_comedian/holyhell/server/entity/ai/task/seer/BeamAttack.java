@@ -15,8 +15,7 @@ import net.minecraft.world.entity.ai.memory.MemoryStatus;
 
 public class BeamAttack extends Behavior<AllSeerEntity> {
     public BeamAttack() {
-        super(ImmutableMap.of(MemoryModuleType.NEAREST_PLAYERS, MemoryStatus.VALUE_PRESENT,
-                HolyHellMemoryModules.ATTACK_INDEX.get(), MemoryStatus.VALUE_PRESENT,
+        super(ImmutableMap.of(HolyHellMemoryModules.ATTACK_INDEX.get(), MemoryStatus.VALUE_PRESENT,
                 HolyHellMemoryModules.ENERGY.get(), MemoryStatus.VALUE_PRESENT));
     }
 

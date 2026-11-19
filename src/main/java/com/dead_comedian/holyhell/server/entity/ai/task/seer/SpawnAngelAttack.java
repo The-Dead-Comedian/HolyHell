@@ -16,8 +16,7 @@ import java.util.List;
 
 public class SpawnAngelAttack extends Behavior<AllSeerEntity> {
     public SpawnAngelAttack() {
-        super(ImmutableMap.of(MemoryModuleType.NEAREST_PLAYERS, MemoryStatus.VALUE_PRESENT,
-                HolyHellMemoryModules.ENERGY.get(), MemoryStatus.VALUE_PRESENT), Integer.MAX_VALUE);
+        super(ImmutableMap.of(HolyHellMemoryModules.ENERGY.get(), MemoryStatus.VALUE_PRESENT), Integer.MAX_VALUE);
     }
 
     private List<Entity> mobs;

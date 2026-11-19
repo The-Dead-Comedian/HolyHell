@@ -11,6 +11,7 @@ import net.minecraft.world.phys.Vec3;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+
 import java.util.function.Consumer;
 
 public class LightRingParticle extends TextureSheetParticle {
@@ -49,42 +50,29 @@ public class LightRingParticle extends TextureSheetParticle {
         quadSize += 0.20f;
     }
 
-    public static class Factory implements ParticleProvider<SimpleParticleType> {
-        private final SpriteSet sprites;
-
-        public Factory(SpriteSet spriteProvider) {
-            this.sprites = spriteProvider;
-        }
-
-        public Particle createParticle(SimpleParticleType particleType, ClientLevel clientWorld,
-                                       double x, double y, double z, double xd, double yd, double zd) {
-            return new LightRingParticle(clientWorld, x, y, z, this.sprites, xd, yd, zd);
-        }
-    }
-
-
+    @Override
     public void render(VertexConsumer vertexConsumer, Camera camera, float tickDelta) {
-        this.alpha = 1.0F - Mth.clamp(((float)this.age + tickDelta) / (float)this.lifetime, 0.0F, 1.0F);
+        this.alpha = 1.0F - Mth.clamp(((float) this.age + tickDelta) / (float) this.lifetime, 0.0F, 1.0F);
         this.buildGeometry(vertexConsumer, camera, tickDelta, (quaternion) -> {
             quaternion.mul((new Quaternionf()).rotationX(-36.14F));
         });
         this.buildGeometry(vertexConsumer, camera, tickDelta, (quaternion) -> {
-            quaternion.mul((new Quaternionf()).rotationYXZ(-(float)Math.PI, 36.14F, 0.0F));
+            quaternion.mul((new Quaternionf()).rotationYXZ(-(float) Math.PI, 36.14F, 0.0F));
         });
-
 
 
     }
 
 
     private void vertex(VertexConsumer vertexConsumer, Vector3f pos, float u, float v, int light) {
-        vertexConsumer.addVertex((float) pos.x(), (float)pos.y(), (float)pos.z()).setUv(u, v).setColor(this.rCol, this.gCol, this.bCol, this.alpha).setUv2(light,light);
+        vertexConsumer.addVertex((float) pos.x(), (float) pos.y(), (float) pos.z()).setUv(u, v).setColor(this.rCol, this.gCol, this.bCol, this.alpha).setUv2(light, light);
     }
-    public void buildGeometry(VertexConsumer vertexConsumer, Camera camera, float tickDelta,  Consumer<Quaternionf> rotator) {
+
+    public void buildGeometry(VertexConsumer vertexConsumer, Camera camera, float tickDelta, Consumer<Quaternionf> rotator) {
         Vec3 vec3d = camera.getPosition();
-        float f = (float)(Mth.lerp((double)tickDelta, this.xo, this.x) - vec3d.x());
-        float g = (float)(Mth.lerp((double)tickDelta, this.yo, this.y) - vec3d.y());
-        float h = (float)(Mth.lerp((double)tickDelta, this.zo, this.z) - vec3d.z());
+        float f = (float) (Mth.lerp((double) tickDelta, this.xo, this.x) - vec3d.x());
+        float g = (float) (Mth.lerp((double) tickDelta, this.yo, this.y) - vec3d.y());
+        float h = (float) (Mth.lerp((double) tickDelta, this.zo, this.z) - vec3d.z());
         Quaternionf quaternionf = (new Quaternionf()).setAngleAxis(0.0F, field_38334.x(), field_38334.y(), field_38334.z());
         rotator.accept(quaternionf);
         quaternionf.transform(field_38335);
@@ -92,7 +80,7 @@ public class LightRingParticle extends TextureSheetParticle {
         float i = this.getQuadSize(tickDelta);
 
         int j;
-        for(j = 0; j < 4; ++j) {
+        for (j = 0; j < 4; ++j) {
             Vector3f vector3f = vector3fs[j];
             vector3f.rotate(quaternionf);
             vector3f.mul(i);
@@ -115,7 +103,7 @@ public class LightRingParticle extends TextureSheetParticle {
 
         public Particle createParticle(SimpleParticleType particleType, ClientLevel level, double pX, double pY, double pZ,
                                        double pXSpeed, double pYSpeed, double pZSpeed) {
-            return new LightRingParticle(level, pX, pY, pZ,  this.spriteSet, pXSpeed, pYSpeed, pZSpeed);
+            return new LightRingParticle(level, pX, pY, pZ, this.spriteSet, pXSpeed, pYSpeed, pZSpeed);
         }
     }
 }

@@ -2,6 +2,8 @@
   "textures": [
     "holyhell:fireball_impact_1",
     "holyhell:fireball_impact_2",
-    "holyhell:fireball_impact_3"
+    "holyhell:fireball_impact_3",
+    "holyhell:fireball_impact_2",
+    "holyhell:fireball_impact_1"
   ]
 }

@@ -18,16 +18,14 @@ import static com.dead_comedian.holyhell.server.registries.HolyHellMemoryModules
 
 public class DesperationAttack extends Behavior<AllSeerEntity> {
     public DesperationAttack() {
-        super(ImmutableMap.of(MemoryModuleType.NEAREST_PLAYERS, MemoryStatus.VALUE_PRESENT,
-                HolyHellMemoryModules.ATTACK_INDEX.get(), MemoryStatus.VALUE_PRESENT,
+        super(ImmutableMap.of(HolyHellMemoryModules.ATTACK_INDEX.get(), MemoryStatus.VALUE_PRESENT,
                 HolyHellMemoryModules.ENERGY.get(), MemoryStatus.VALUE_PRESENT));
     }
 
     @Override
     protected boolean checkExtraStartConditions(ServerLevel level, AllSeerEntity owner) {
 
-        return owner.getBrain().getMemory(HolyHellMemoryModules.ATTACK_INDEX.get()).isPresent() &&
-                owner.getBrain().getMemory(HolyHellMemoryModules.ATTACK_INDEX.get()).get() == 3 && owner.isViolent();
+        return owner.getShield() <= 0 && owner.isViolent();
     }
 
     private boolean spawned = false;
@@ -74,11 +72,8 @@ public class DesperationAttack extends Behavior<AllSeerEntity> {
 
         Brain<AllSeerEntity> brain = entity.getBrain();
 
-        if (brain.getMemory(HolyHellMemoryModules.ATTACK_INDEX.get()).isPresent() &&
-                brain.getMemory(HolyHellMemoryModules.ATTACK_INDEX.get()).get() == 3 &&
-                brain.getMemory(HolyHellMemoryModules.ENERGY.get()).isPresent()) {
+        if (brain.getMemory(HolyHellMemoryModules.ENERGY.get()).isPresent()) {
 
-            brain.eraseMemory(HolyHellMemoryModules.ATTACK_INDEX.get());
             brain.eraseMemory(HolyHellMemoryModules.ENERGY.get());
 
         }

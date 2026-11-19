@@ -17,6 +17,7 @@ import com.dead_comedian.holyhell.particle.eye_particle.EyeParticle1;
 import com.dead_comedian.holyhell.particle.eye_particle.EyeParticle2;
 import com.dead_comedian.holyhell.particle.eye_particle.EyeParticle3;
 import com.dead_comedian.holyhell.particle.fireball.FireballImpact;
+import com.dead_comedian.holyhell.particle.fireball.FireballTelegraph;
 import com.dead_comedian.holyhell.particle.fireball.FireballTrail;
 import com.dead_comedian.holyhell.particle.locator.BossLocatorParticle;
 import com.dead_comedian.holyhell.particle.locator.HostileLocatorParticle;
@@ -96,6 +97,7 @@ public class HolyhellClientRegistries {
         event.registerLayerDefinition(HolyHellModelLayers.ANGEL_PROJECTILE, AngelProjectileModel::createBodyLayer);
         event.registerLayerDefinition(HolyHellModelLayers.JUDGEMENT_SPEAR, JudgementSpearModel::createBodyLayer);
         event.registerLayerDefinition(HolyHellModelLayers.LIGHTBEAM, LightBeamModel::createBodyLayer);
+        event.registerLayerDefinition(HolyHellModelLayers.FIREBALL, FireballModel::createBodyLayer);
         event.registerLayerDefinition(HolyHellModelLayers.LIGHT_ARROW, LightArrowModel::createBodyLayer);
 
         event.registerLayerDefinition(HolyHellModelLayers.ALL_SEER, AllSeerModel::createBodyLayer);
@@ -143,6 +145,9 @@ public class HolyhellClientRegistries {
         event.registerSpriteSet(HolyHellParticles.EYE1.get(), EyeParticle1.Provider::new);
         event.registerSpriteSet(HolyHellParticles.EYE2.get(), EyeParticle2.Provider::new);
         event.registerSpriteSet(HolyHellParticles.EYE3.get(), EyeParticle3.Provider::new);
+
+
+        event.registerSpriteSet(HolyHellParticles.FIREBALL_TELEGRAPH.get(), FireballTelegraph.Provider::new);
 
         event.registerSpriteSet(HolyHellParticles.KAMIKAZE_EXPLOSION.get(), KamikazeExplosionParticle.Provider::new);
     }

@@ -78,7 +78,8 @@ public class AllSeerAi {
                         new DesperationAttack(),
                         new SpawnAngelAttack(),
                         new SpearAttack(),
-                        new BeamAttack()
+                        new BeamAttack(),
+                        new FireballAttack()
                         )
         );
 

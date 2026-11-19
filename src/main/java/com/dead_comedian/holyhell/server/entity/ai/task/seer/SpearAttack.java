@@ -14,8 +14,7 @@ import net.minecraft.world.entity.ai.memory.MemoryStatus;
 
 public class SpearAttack extends Behavior<AllSeerEntity> {
     public SpearAttack() {
-        super(ImmutableMap.of(MemoryModuleType.NEAREST_PLAYERS, MemoryStatus.VALUE_PRESENT,
-                HolyHellMemoryModules.ATTACK_INDEX.get(), MemoryStatus.VALUE_PRESENT,
+        super(ImmutableMap.of(HolyHellMemoryModules.ATTACK_INDEX.get(), MemoryStatus.VALUE_PRESENT,
                 HolyHellMemoryModules.ENERGY.get(), MemoryStatus.VALUE_PRESENT));
     }
 
@@ -28,7 +27,7 @@ public class SpearAttack extends Behavior<AllSeerEntity> {
 
     @Override
     protected boolean canStillUse(ServerLevel level, AllSeerEntity entity, long gameTime) {
-        return a && entity.isViolent();
+        return entity.isViolent();
     }
 
     boolean a = true;
@@ -37,42 +36,35 @@ public class SpearAttack extends Behavior<AllSeerEntity> {
     protected void tick(ServerLevel level, AllSeerEntity owner, long gameTime) {
         super.tick(level, owner, gameTime);
 
+        if (a) {
+            for (int i = 0; i < 39; i++) {
 
-        for (int i = 0; i < 39; i++) {
+
+                for (int j = 0; j < 39; j++) {
+                    if ((i % 4 == 2 && j % 4 == 2) || (i % 4 == 3 && j % 4 == 3) ||
+                            (i % 4 == 2 && j % 4 == 3) || (i % 4 == 3 && j % 4 == 2)) {
+                        BlockPos pos = BlockPos.containing(owner.blockPosition().south(i - 20).east(j - 20).getBottomCenter());
+                        JudgementSpearEntity leftProjectile =
+                                new JudgementSpearEntity(HolyHellEntities.JUDGEMENT_SPEAR.get(), level, owner);
+                        leftProjectile.moveTo(
+                                pos.getX(),
+                                pos.below(11).getY(),
+                                pos.getZ(),
+                                0,
+                                0
+                        );
+
+                        if (leftProjectile.getTargetId() == null && owner.level().getNearestPlayer(leftProjectile.getX(), leftProjectile.getY(), leftProjectile.getZ(), 100, false) != null) {
+                            leftProjectile.setTargetId(owner.level().getNearestPlayer(leftProjectile.getX(), leftProjectile.getY(), leftProjectile.getZ(), 100, false).getUUID());
+                        }
 
 
-            for (int j = 0; j < 39; j++) {
-                if ((i % 4 == 2 && j % 4 == 2) || (i % 4 == 3 && j % 4 == 3) ||
-                        (i % 4 == 2 && j % 4 == 3) || (i % 4 == 3 && j % 4 == 2)) {
-                    BlockPos pos = owner.blockPosition().south(i - 20).east(j - 20);
-                    JudgementSpearEntity leftProjectile =
-                            new JudgementSpearEntity(HolyHellEntities.JUDGEMENT_SPEAR.get(), level, owner);
-                    leftProjectile.moveTo(
-                            pos.getX(),
-                            pos.below(11).getY(),
-                            pos.getZ(),
-                            0,
-                            0
-                    );
-
-                    if (leftProjectile.getTargetId() == null && owner.level().getNearestPlayer(leftProjectile.getX(), leftProjectile.getY(), leftProjectile.getZ(), 100, false) != null) {
-                        leftProjectile.setTargetId(owner.level().getNearestPlayer(leftProjectile.getX(), leftProjectile.getY(), leftProjectile.getZ(), 100, false).getUUID());
+                        level.addFreshEntity(leftProjectile);
                     }
-
-
-                    level.addFreshEntity(leftProjectile);
                 }
             }
-            if (i == 38) {
-                a = false;
-                Brain<AllSeerEntity> brain = owner.getBrain();
-                brain.eraseMemory(HolyHellMemoryModules.ATTACK_INDEX.get());
-            }
         }
-
-        if (!a) {
-            stop(level, owner, gameTime);
-        }
+        a = false;
 
     }
 

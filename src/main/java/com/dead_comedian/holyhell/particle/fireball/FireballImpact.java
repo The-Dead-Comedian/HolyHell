@@ -1,6 +1,9 @@
 package com.dead_comedian.holyhell.particle.fireball;
 
 
+import com.dead_comedian.holyhell.server.registries.HolyHellParticles;
+import it.unimi.dsi.fastutil.ints.IntList;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.*;
 import net.minecraft.client.renderer.LevelRenderer;
@@ -11,11 +14,16 @@ public class FireballImpact extends TextureSheetParticle {
     private final SpriteSet spriteProvider;
 
 
-    FireballImpact(ClientLevel world, double x, double y, double z, SpriteSet spriteProvider) {
+    FireballImpact(ClientLevel world, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed, SpriteSet spriteProvider) {
         super(world, x, y, z);
         this.spriteProvider = spriteProvider;
-        this.lifetime = 4;
-        quadSize =  0.15f;
+        this.lifetime = 10;
+        this.xd = xSpeed;
+        this.yd = ySpeed;
+        this.zd = zSpeed;
+        this.friction = 0.6F;
+        this.gravity = 0F;
+        quadSize = 0.3f;
         this.alpha = 1.0f;
         this.setSpriteFromAge(spriteProvider);
     }
@@ -28,7 +36,9 @@ public class FireballImpact extends TextureSheetParticle {
     @Override
     public void tick() {
         super.tick();
-        this.setSpriteFromAge(spriteProvider);
+        if (this.age % 2 == 0) {
+            this.setSpriteFromAge(spriteProvider);
+        }
     }
 
     @Override
@@ -40,12 +50,14 @@ public class FireballImpact extends TextureSheetParticle {
         return 0;
     }
 
+
     public record Provider(SpriteSet spriteProvider) implements ParticleProvider<SimpleParticleType> {
 
         @Override
         public Particle createParticle(SimpleParticleType defaultParticleType, ClientLevel clientWorld, double d, double e, double f, double g, double h, double i) {
 
-            return new FireballImpact(clientWorld, d, e, f, this.spriteProvider);
+            return new FireballImpact(clientWorld, d, e, f, g, h, i, this.spriteProvider);
         }
+
     }
 }

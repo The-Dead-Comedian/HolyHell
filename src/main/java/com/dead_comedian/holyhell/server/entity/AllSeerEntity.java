@@ -227,11 +227,12 @@ public class AllSeerEntity extends Monster {
                 return false;
             }
             if (getShield() > 0 && source.getDirectEntity() instanceof AngelProjectileEntity) {
+                this.setShield(this.getShield() - amount);
                 return false;
             }
         }
 
-        boolean result = super.hurt(source, amount);
+        boolean result = source.getEntity() instanceof Player;
 
         if (result && !this.level().isClientSide && (creative || getShield() <= 0)) {
             this.level().getEntitiesOfClass(LightArrowEntity.class,

@@ -83,6 +83,9 @@ public class HolyHellEntities {
     public static final Supplier<EntityType<LightArrowEntity>> LIGHT_ARROW =
             ENTITY_TYPES.register("light_arrow", () -> EntityType.Builder.<LightArrowEntity>of(LightArrowEntity::new, MobCategory.MISC)
                     .sized(0.75F, 0.75F).build("light_arrow"));
+    public static final Supplier<EntityType<Fireball>> FIREBALL =
+            ENTITY_TYPES.register("fireball", () -> EntityType.Builder.<Fireball>of(Fireball::new, MobCategory.MISC)
+                    .sized(1F, 1F).build("fireball"));
 
 
     public static void register(IEventBus eventBus) {

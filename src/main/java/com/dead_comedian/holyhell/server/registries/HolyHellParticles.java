@@ -64,6 +64,9 @@ public class HolyHellParticles {
     public static final DeferredHolder<ParticleType<?>, SimpleParticleType> EYE3 =
             PARTICLE_TYPES.register("eye_3", () -> new SimpleParticleType(true));
 
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> FIREBALL_TELEGRAPH =
+            PARTICLE_TYPES.register("fireball_telegraph", () -> new SimpleParticleType(true));
+
     public static void register(IEventBus eventBus) {
         PARTICLE_TYPES.register(eventBus);
     }

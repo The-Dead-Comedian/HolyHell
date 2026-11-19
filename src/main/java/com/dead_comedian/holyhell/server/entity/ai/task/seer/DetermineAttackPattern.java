@@ -37,9 +37,9 @@ public class DetermineAttackPattern extends Behavior<AllSeerEntity> {
     protected boolean checkExtraStartConditions(ServerLevel level, AllSeerEntity owner) {
 
         if (owner.getBrain().hasMemoryValue(HolyHellMemoryModules.PHASE.get())) {
-            kewldown = 40 / owner.getBrain().getMemory(HolyHellMemoryModules.PHASE.get()).get();
+            kewldown = 50 / owner.getBrain().getMemory(HolyHellMemoryModules.PHASE.get()).get();
         } else {
-            kewldown = 15;
+            kewldown = 30;
         }
         return super.checkExtraStartConditions(level, owner) && owner.isViolent();
     }
@@ -67,7 +67,7 @@ public class DetermineAttackPattern extends Behavior<AllSeerEntity> {
         if (brain.getMemory(HolyHellMemoryModules.ENERGY.get()).isPresent()) {
             if (kewldown-- <= 0) {
                 if (brain.getMemory(HolyHellMemoryModules.ENERGY.get()).get() > 0) {
-                    brain.setMemory(HolyHellMemoryModules.ATTACK_INDEX.get(), level.random.nextInt(1, 3));
+                    brain.setMemory(HolyHellMemoryModules.ATTACK_INDEX.get(), level.random.nextInt(1, 4));
                 }
                 done = true;
             }
