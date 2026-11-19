@@ -75,7 +75,7 @@ public class JudgementSpearEntity extends Projectile {
     }
 
     private float sineTime = 0f;
-    private static final float SPEED = 1f;
+    private static float SPEED = 1f;
     private static final float TURN_RATE = 0.15f;
     private static final float WAVE_STRENGTH = 0.4f;
     private static final float WAVE_FREQUENCY = 0.4f;
@@ -85,6 +85,7 @@ public class JudgementSpearEntity extends Projectile {
     public JudgementSpearEntity(EntityType<JudgementSpearEntity> type, Level level, AllSeerEntity allSeerEntity) {
         super(type, level);
         owner = allSeerEntity;
+        SPEED = 1 + (float) level.random.nextIntBetweenInclusive(-6, 5) / 10;
     }
 
     @Override
@@ -165,6 +166,7 @@ public class JudgementSpearEntity extends Projectile {
     public void tick() {
 
         super.tick();
+        // stagnant count down and initial movement cuz tick is a lot of code and ill forget soon
         if (!this.level().isClientSide) {
             if (stagnantTicks > 0) {
                 stagnantTicks--;
@@ -181,9 +183,10 @@ public class JudgementSpearEntity extends Projectile {
             this.setStagnant(stagnantTicks > 0);
         }
 
+        // should survive un stagnating
         if (stagnantTicks <= 0 && owner != null && shouldntDiscard) {
 
-            int i = level().random.nextInt(1, 18 - owner.getBrain().getMemory(HolyHellMemoryModules.PHASE.get()).get() * 2);
+            int i = level().random.nextInt(1, 27 - owner.getBrain().getMemory(HolyHellMemoryModules.PHASE.get()).get() * 2);
 
             if (i != 2) {
                 this.discard();

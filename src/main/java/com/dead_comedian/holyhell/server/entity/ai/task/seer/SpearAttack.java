@@ -42,7 +42,8 @@ public class SpearAttack extends Behavior<AllSeerEntity> {
 
 
             for (int j = 0; j < 39; j++) {
-                if ((i % 4 == 2 && j % 4 == 2) || (i % 4 == 3 && j % 4 == 3)) {
+                if ((i % 4 == 2 && j % 4 == 2) || (i % 4 == 3 && j % 4 == 3) ||
+                        (i % 4 == 2 && j % 4 == 3) || (i % 4 == 3 && j % 4 == 2)) {
                     BlockPos pos = owner.blockPosition().south(i - 20).east(j - 20);
                     JudgementSpearEntity leftProjectile =
                             new JudgementSpearEntity(HolyHellEntities.JUDGEMENT_SPEAR.get(), level, owner);
@@ -96,7 +97,8 @@ public class SpearAttack extends Behavior<AllSeerEntity> {
         super.start(level, entity, gameTime);
 
         Brain<AllSeerEntity> brain = entity.getBrain();
-        if (brain.getMemory(HolyHellMemoryModules.ENERGY.get()).isPresent()){
+        if (brain.getMemory(HolyHellMemoryModules.ENERGY.get()).isPresent()) {
+            a = true;
             int i = brain.getMemory(HolyHellMemoryModules.ENERGY.get()).get() - 1;
             brain.setMemory(HolyHellMemoryModules.ENERGY.get(), i);
         }
