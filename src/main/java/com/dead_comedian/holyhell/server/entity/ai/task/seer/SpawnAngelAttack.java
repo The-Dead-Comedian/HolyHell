@@ -52,6 +52,10 @@ public class SpawnAngelAttack extends Behavior<AllSeerEntity> {
     protected void tick(ServerLevel level, AllSeerEntity owner, long gameTime) {
         super.tick(level, owner, gameTime);
 
+        if (owner.blockPosition().getY() > 14) {
+            owner.moveTo(owner.blockPosition().getX(), owner.blockPosition().getY() - 1, owner.blockPosition().getZ());
+        }
+
         if (owner.getBrain().getMemory(HolyHellMemoryModules.PHASE.get()).isPresent()) {
             if (hasntSpawnedMobs) {
                 mobs = WaveSpawner.spawnWave(level, owner.blockPosition().below(9), (int) (1.5 * owner.getBrain().getMemory(HolyHellMemoryModules.PHASE.get()).get()));
@@ -74,6 +78,9 @@ public class SpawnAngelAttack extends Behavior<AllSeerEntity> {
         Brain<AllSeerEntity> brain = owner.getBrain();
 
         if (mobs.isEmpty() && !hasntSpawnedMobs) {
+            if (owner.blockPosition().getY() < 25) {
+                owner.moveTo(owner.blockPosition().getX(), owner.blockPosition().getY() + 1, owner.blockPosition().getZ());
+            }
             owner.getBrain().setMemory(HolyHellMemoryModules.ENERGY.get(), 7 + owner.getBrain().getMemory(HolyHellMemoryModules.PHASE.get()).get());
             brain.eraseMemory(HolyHellMemoryModules.ATTACK_INDEX.get());
         }
