@@ -34,17 +34,13 @@ public class JudgementSpearRenderer extends EntityRenderer<JudgementSpearEntity>
     public void render(JudgementSpearEntity pEntity, float pEntityYaw, float pPartialTicks, PoseStack pPoseStack,
                        MultiBufferSource pBuffer, int pPackedLight) {
 
-        pPoseStack.mulPose(Axis.YP.rotationDegrees(Mth.lerp(pPartialTicks, pEntity.yRotO, pEntity.getYRot())));
-        pPoseStack.mulPose(Axis.ZP.rotationDegrees(Mth.lerp(pPartialTicks, pEntity.xRotO, pEntity.getXRot()) - 90));
-        if (pEntity.getSagnant()) {
-            pPoseStack.translate(0, -1.8f, 0);
-        }
         pPoseStack.pushPose();
+        pPoseStack.mulPose(Axis.YP.rotationDegrees(pEntity.getYRot()));
+        pPoseStack.mulPose(Axis.XP.rotationDegrees(pEntity.getXRot() + 90));
         VertexConsumer vertexConsumer = pBuffer.getBuffer(this.model.renderType(TEXTURE1));
         this.model.renderToBuffer(pPoseStack, vertexConsumer, pPackedLight, OverlayTexture.NO_OVERLAY);
         pPoseStack.popPose();
 
-        // Call the parent render method
         super.render(pEntity, pEntityYaw, pPartialTicks, pPoseStack, pBuffer, 15728640);
     }
 

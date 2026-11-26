@@ -22,7 +22,7 @@ public class Fireball extends AbstractArrow {
 
     @Override
     protected ItemStack getDefaultPickupItem() {
-        return ItemStack.EMPTY;
+        return new ItemStack(Blocks.AIR.asItem());
     }
 
     @Override

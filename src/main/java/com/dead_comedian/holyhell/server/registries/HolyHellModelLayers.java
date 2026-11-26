@@ -30,6 +30,7 @@ public class HolyHellModelLayers {
     public static final ModelLayerLocation LIGHTBEAM = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(HolyHell.MOD_ID, "lightbeam"), "main");
     public static final ModelLayerLocation GLOBULAR_DOME = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(HolyHell.MOD_ID, "globular_dome"), "main");
     public static final ModelLayerLocation CHAKRAM = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(HolyHell.MOD_ID, "chakram"), "main");
+    public static final ModelLayerLocation MAGIC_SHIELD = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(HolyHell.MOD_ID, "magic_shield"), "main");
 
 
     public static final ModelLayerLocation RELIGIOUS_RINGS = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(HolyHell.MOD_ID, "religious_rings"), "main");

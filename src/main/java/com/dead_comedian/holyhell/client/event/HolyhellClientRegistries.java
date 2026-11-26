@@ -94,6 +94,7 @@ public class HolyhellClientRegistries {
 
         event.registerLayerDefinition(HolyHellModelLayers.GLOBULAR_DOME, GlobularDomeModel::createBodyLayer);
         event.registerLayerDefinition(HolyHellModelLayers.CHAKRAM, ChakramModel::createBodyLayer);
+        event.registerLayerDefinition(HolyHellModelLayers.MAGIC_SHIELD, MagicShieldModel::createBodyLayer);
         event.registerLayerDefinition(HolyHellModelLayers.ANGEL_PROJECTILE, AngelProjectileModel::createBodyLayer);
         event.registerLayerDefinition(HolyHellModelLayers.JUDGEMENT_SPEAR, JudgementSpearModel::createBodyLayer);
         event.registerLayerDefinition(HolyHellModelLayers.LIGHTBEAM, LightBeamModel::createBodyLayer);

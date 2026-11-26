@@ -23,8 +23,8 @@ public class DetermineAttackPattern extends Behavior<AllSeerEntity> {
     /*  ATTACK INDEX LEGEND
 
         1 - Beam attack
-        2 - Spear attack
-        3 - Guardian beam
+        2 - Undyne Attack
+        3 - Beam Attack
 
 
 
