@@ -73,7 +73,7 @@ public class HolyHellModClient {
         EntityRenderers.register(HolyHellEntities.CHAKRAM.get(), ChakramRenderer::new);
         EntityRenderers.register(HolyHellEntities.LIGHTBEAM.get(), LightBeamRenderer::new);
         EntityRenderers.register(HolyHellEntities.LIGHT_ARROW.get(), LightArrowRenderer::new);
-        EntityRenderers.register(HolyHellEntities.MAGIC_SHIELD.get(), MagicShieldRenderer::new);
+        EntityRenderers.register(HolyHellEntities.TELEGRAPH.get(), TelegraphRenderer::new);
 
         EntityRenderers.register(HolyHellEntities.REVENANT.get(), RevenantRenderer::new);
 

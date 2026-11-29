@@ -86,9 +86,10 @@ public class HolyHellEntities {
     public static final Supplier<EntityType<Fireball>> FIREBALL =
             ENTITY_TYPES.register("fireball", () -> EntityType.Builder.<Fireball>of(Fireball::new, MobCategory.MISC)
                     .sized(1F, 1F).build("fireball"));
-    public static final Supplier<EntityType<MagicShield>> MAGIC_SHIELD =
-            ENTITY_TYPES.register("magic_shield", () -> EntityType.Builder.<MagicShield>of(MagicShield::new, MobCategory.MISC)
-                    .sized(1F, 2F).build("magic_shield"));
+
+    public static final Supplier<EntityType<Telegraph>> TELEGRAPH =
+            ENTITY_TYPES.register("telegraph", () -> EntityType.Builder.<Telegraph>of(Telegraph::new, MobCategory.MISC)
+                    .sized(1F, 2F).build("telegraph"));
 
 
     public static void register(IEventBus eventBus) {
