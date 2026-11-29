@@ -18,6 +18,9 @@ public class HolyHellTags {
         public static final TagKey<EntityType<?>> MINIBOSS =
                 createTag("miniboss");
 
+        public static final TagKey<EntityType<?>> NON_KINGHTABLE =
+                createTag("non_knightable");
+
         public static final TagKey<EntityType<?>> REVENANT_TRANSCENDS =
                 createTag("revenant_transcends");
 

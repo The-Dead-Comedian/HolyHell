@@ -1,11 +1,9 @@
 package com.dead_comedian.holyhell.mixin;
 
-import com.dead_comedian.holyhell.HolyHell;
 import com.dead_comedian.holyhell.server.registries.HolyHellAttachments;
-import com.dead_comedian.holyhell.server.registries.HolyHellEffects;
 import com.dead_comedian.holyhell.server.registries.HolyHellItems;
 import com.dead_comedian.holyhell.server.registries.HolyHellSounds;
-import net.minecraft.world.effect.MobEffects;
+import com.dead_comedian.holyhell.server.registries.HolyHellTags;
 import net.minecraft.world.entity.Attackable;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -13,18 +11,15 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.ai.memory.MemoryStatus;
 import net.minecraft.world.entity.monster.Monster;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.List;
 import java.util.Optional;
-import java.util.UUID;
 
 
 @Mixin(LivingEntity.class)
@@ -52,12 +47,12 @@ public abstract class LivingEntityMixin extends Entity implements Attackable {
     private void holyhell$tick(CallbackInfo ci) {
         LivingEntity that = ((LivingEntity) (Object) this);
 
-        if (that instanceof Monster monster) {
+        if (that instanceof Monster monster && !monster.getType().is(HolyHellTags.Entities.NON_KINGHTABLE)) {
 
-            if (monster.getData(HolyHellAttachments.KNIGHTED) != null) {
-                int count = monster.getData(HolyHellAttachments.KNIGHTED);
+            if (monster.getData(HolyHellAttachments.KNIGHTED_TIMER) != null) {
+                int count = monster.getData(HolyHellAttachments.KNIGHTED_TIMER);
                 if (count > 0) {
-                    monster.setData(HolyHellAttachments.KNIGHTED, count - 1);
+                    monster.setData(HolyHellAttachments.KNIGHTED_TIMER, count - 1);
                 } else {
                     monster.setData(HolyHellAttachments.KNIGHTER, "");
                     if (monster.getBrain() != null && monster.getBrain().checkMemory(MemoryModuleType.ATTACK_TARGET, MemoryStatus.REGISTERED)) {

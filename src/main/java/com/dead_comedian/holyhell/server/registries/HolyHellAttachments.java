@@ -23,8 +23,8 @@ public class HolyHellAttachments {
                     .build()
     );
 
-    public static final Supplier<AttachmentType<Integer>> KNIGHTED = ATTACHMENT_TYPES.register(
-            "knighted",
+    public static final Supplier<AttachmentType<Integer>> KNIGHTED_TIMER = ATTACHMENT_TYPES.register(
+            "knighted_timer",
             () -> AttachmentType.builder(() -> 0)
                     .serialize(Codec.INT)
                     .sync(ByteBufCodecs.INT)
