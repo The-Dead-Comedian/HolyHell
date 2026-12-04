@@ -4,6 +4,7 @@ import com.dead_comedian.holyhell.server.entity.AllSeerEntity;
 import com.dead_comedian.holyhell.server.entity.BabOneEntity;
 import com.dead_comedian.holyhell.server.entity.ai.RevenantStates;
 import com.dead_comedian.holyhell.server.registries.HolyHellEntities;
+import com.dead_comedian.holyhell.server.registries.HolyHellItems;
 import com.dead_comedian.holyhell.server.registries.HolyHellMemoryModules;
 import com.dead_comedian.holyhell.server.registries.HolyHellParticles;
 import net.minecraft.core.BlockPos;
@@ -47,6 +48,7 @@ public class JudgementSpearEntity extends AbstractArrow {
         super(judgementSpearEntityEntityType, level);
     }
 
+    private int cooldown = 30;
 
     @Override
     protected double getDefaultGravity() {
@@ -66,7 +68,7 @@ public class JudgementSpearEntity extends AbstractArrow {
 
     @Override
     protected ItemStack getDefaultPickupItem() {
-        return new ItemStack(Blocks.AIR.asItem());
+        return new ItemStack(HolyHellItems.HOLY_TEAR.get());
     }
 
     @Override
@@ -114,6 +116,11 @@ public class JudgementSpearEntity extends AbstractArrow {
     public void tick() {
 
         super.tick();
+        System.out.println(cooldown);
+        if (cooldown-- <= 0) {
+            this.discard();
+        }
+
         if (!this.level().isClientSide) {
             HitResult hit = ProjectileUtil.getHitResultOnMoveVector(this, this::canHitEntity);
             if (hit.getType() != HitResult.Type.MISS) {

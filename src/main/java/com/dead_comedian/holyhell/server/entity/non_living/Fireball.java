@@ -1,5 +1,7 @@
 package com.dead_comedian.holyhell.server.entity.non_living;
 
+import com.dead_comedian.holyhell.server.entity.AllSeerEntity;
+import com.dead_comedian.holyhell.server.registries.HolyHellItems;
 import com.dead_comedian.holyhell.server.registries.HolyHellParticles;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -22,7 +24,7 @@ public class Fireball extends AbstractArrow {
 
     @Override
     protected ItemStack getDefaultPickupItem() {
-        return new ItemStack(Blocks.AIR.asItem());
+        return new ItemStack(HolyHellItems.HOLY_TEAR.get());
     }
 
     @Override
@@ -31,7 +33,7 @@ public class Fireball extends AbstractArrow {
         for (int i = 0; i < 100; i++) {
             BlockPos pos = this.blockPosition().below(i);
             if (!level().getBlockState(pos).is(BlockTags.AIR)) {
-                this.level().addParticle(HolyHellParticles.FIREBALL_TELEGRAPH.get(), pos.getCenter().x, pos.getCenter().y + 1, pos.getCenter().z, 0, 0, 0);
+                this.level().addParticle(HolyHellParticles.FIREBALL_TELEGRAPH.get(), pos.getX(), pos.getCenter().y + 1, pos.getZ(), 0, 0, 0);
                 break;
             }
         }
@@ -56,11 +58,13 @@ public class Fireball extends AbstractArrow {
 
     @Override
     protected void onHitEntity(EntityHitResult result) {
-        super.onHitEntity(result);
+
         BlockPos pos = this.blockPosition();
-        result.getEntity().hurt(level().damageSources().inFire(), 10f);
-        createParticleBall(1, 1, pos.getCenter().x, pos.getCenter().y + 1, pos.getCenter().z);
-        this.discard();
+        if (!(result.getEntity() instanceof AllSeerEntity)) {
+            result.getEntity().hurt(level().damageSources().inFire(), 10f);
+            createParticleBall(1, 1, pos.getCenter().x, pos.getCenter().y + 1, pos.getCenter().z);
+            this.discard();
+        }
     }
 
     @Override

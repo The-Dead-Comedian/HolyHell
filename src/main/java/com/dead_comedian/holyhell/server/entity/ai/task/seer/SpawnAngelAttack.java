@@ -58,7 +58,7 @@ public class SpawnAngelAttack extends Behavior<AllSeerEntity> {
 
         if (owner.getBrain().getMemory(HolyHellMemoryModules.PHASE.get()).isPresent()) {
             if (hasntSpawnedMobs) {
-                mobs = WaveSpawner.spawnWave(level, owner.blockPosition().below(9), (int) (1.5 * owner.getBrain().getMemory(HolyHellMemoryModules.PHASE.get()).get()));
+                mobs = WaveSpawner.spawnWave(level, owner.blockPosition().atY(12), (int) (1.5 * owner.getBrain().getMemory(HolyHellMemoryModules.PHASE.get()).get()));
             }
 
             hasntSpawnedMobs = false;

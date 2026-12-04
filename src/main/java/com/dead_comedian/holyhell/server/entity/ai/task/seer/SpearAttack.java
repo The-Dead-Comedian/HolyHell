@@ -29,7 +29,6 @@ public class SpearAttack extends Behavior<AllSeerEntity> {
 
     @Override
     protected boolean checkExtraStartConditions(ServerLevel level, AllSeerEntity owner) {
-
         return owner.getBrain().getMemory(HolyHellMemoryModules.ATTACK_INDEX.get()).isPresent() &&
                 owner.getBrain().getMemory(HolyHellMemoryModules.ATTACK_INDEX.get()).get() == 2 && owner.isViolent();
     }
@@ -41,7 +40,6 @@ public class SpearAttack extends Behavior<AllSeerEntity> {
         return entity.isViolent();
     }
 
-    boolean a = true;
 
     @Override
     protected void tick(ServerLevel level, AllSeerEntity owner, long gameTime) {
@@ -63,7 +61,7 @@ public class SpearAttack extends Behavior<AllSeerEntity> {
                             JudgementSpearEntity judgementSpearEntity =
                                     new JudgementSpearEntity(HolyHellEntities.JUDGEMENT_SPEAR.get(), level);
                             judgementSpearEntity.moveTo(
-                                    position.getX() + 7,
+                                    position.getX() + 9,
                                     position.getY(),
                                     position.getZ(),
                                     0,
@@ -72,7 +70,7 @@ public class SpearAttack extends Behavior<AllSeerEntity> {
                             judgementSpearEntity.lookAt(EntityAnchorArgument.Anchor.EYES, player.position().add(0, 2, 0));
                             level.addFreshEntity(judgementSpearEntity);
 
-                            judgementSpearEntity.setDeltaMovement(-Math.clamp(0.25 * owner.getBrain().getMemory(HolyHellMemoryModules.PHASE.get()).get(), 0.25, 0.6), 0, 0);
+                            judgementSpearEntity.setDeltaMovement(-Math.clamp(0.2 * owner.getBrain().getMemory(HolyHellMemoryModules.PHASE.get()).get(), 0.2, 0.6), 0, 0);
                             ProjectileUtil.rotateTowardsMovement(judgementSpearEntity, 1F);
                             break;
 
@@ -83,14 +81,14 @@ public class SpearAttack extends Behavior<AllSeerEntity> {
                             judgementSpearEntity1.moveTo(
                                     position.getX(),
                                     position.getY(),
-                                    position.getZ() + 7,
+                                    position.getZ() + 9,
                                     0,
                                     0
                             );
                             judgementSpearEntity1.lookAt(EntityAnchorArgument.Anchor.EYES, player.position().add(0, 2, 0));
                             level.addFreshEntity(judgementSpearEntity1);
 
-                            judgementSpearEntity1.setDeltaMovement(0, 0, -Math.clamp(0.25 * owner.getBrain().getMemory(HolyHellMemoryModules.PHASE.get()).get(), 0.25, 0.6));
+                            judgementSpearEntity1.setDeltaMovement(0, 0, -Math.clamp(0.2 * owner.getBrain().getMemory(HolyHellMemoryModules.PHASE.get()).get(), 0.2, 0.6));
                             ProjectileUtil.rotateTowardsMovement(judgementSpearEntity1, 1F);
                             break;
 
@@ -99,7 +97,7 @@ public class SpearAttack extends Behavior<AllSeerEntity> {
                             JudgementSpearEntity judgementSpearEntity2 =
                                     new JudgementSpearEntity(HolyHellEntities.JUDGEMENT_SPEAR.get(), level);
                             judgementSpearEntity2.moveTo(
-                                    position.getX() - 7,
+                                    position.getX() - 9,
                                     position.getY(),
                                     position.getZ(),
                                     0,
@@ -108,7 +106,7 @@ public class SpearAttack extends Behavior<AllSeerEntity> {
                             judgementSpearEntity2.lookAt(EntityAnchorArgument.Anchor.EYES, player.position().add(0, 2, 0));
                             level.addFreshEntity(judgementSpearEntity2);
 
-                            judgementSpearEntity2.setDeltaMovement(Math.clamp(0.25 * owner.getBrain().getMemory(HolyHellMemoryModules.PHASE.get()).get(), 0.25, 0.6), 0, 0);
+                            judgementSpearEntity2.setDeltaMovement(Math.clamp(0.2 * owner.getBrain().getMemory(HolyHellMemoryModules.PHASE.get()).get(), 0.2, 0.6), 0, 0);
                             ProjectileUtil.rotateTowardsMovement(judgementSpearEntity2, 1F);
                             break;
 
@@ -119,7 +117,7 @@ public class SpearAttack extends Behavior<AllSeerEntity> {
                             judgementSpearEntity3.moveTo(
                                     position.getX(),
                                     position.getY(),
-                                    position.getZ() - 7,
+                                    position.getZ() - 9,
                                     0,
                                     -90
                             );
@@ -127,7 +125,7 @@ public class SpearAttack extends Behavior<AllSeerEntity> {
                             level.addFreshEntity(judgementSpearEntity3);
                             judgementSpearEntity3.lookAt(EntityAnchorArgument.Anchor.EYES, player.position().add(0, 2, 0));
 
-                            judgementSpearEntity3.setDeltaMovement(0, 0, Math.clamp(0.25 * owner.getBrain().getMemory(HolyHellMemoryModules.PHASE.get()).get(), 0.25, 0.6));
+                            judgementSpearEntity3.setDeltaMovement(0, 0, Math.clamp(0.2 * owner.getBrain().getMemory(HolyHellMemoryModules.PHASE.get()).get(), 0.2, 0.6));
                             ProjectileUtil.rotateTowardsMovement(judgementSpearEntity3, 1F);
                             break;
 
@@ -171,7 +169,6 @@ public class SpearAttack extends Behavior<AllSeerEntity> {
 
         Brain<AllSeerEntity> brain = entity.getBrain();
         if (brain.getMemory(HolyHellMemoryModules.ENERGY.get()).isPresent()) {
-            a = true;
             int i = brain.getMemory(HolyHellMemoryModules.ENERGY.get()).get() - 1;
             brain.setMemory(HolyHellMemoryModules.ENERGY.get(), i);
         }

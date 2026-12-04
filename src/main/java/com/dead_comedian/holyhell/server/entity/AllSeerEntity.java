@@ -114,7 +114,7 @@ public class AllSeerEntity extends Monster {
                 shieldRechargeTimer--;
             } else {
                 shieldRechargeTimer = 200;
-                setShield(50);
+                setShield(400);
             }
         }
     }
@@ -139,7 +139,7 @@ public class AllSeerEntity extends Monster {
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
         builder.define(VIOLENT, false);
-        builder.define(SHIELD, 50f);
+        builder.define(SHIELD, 400f);
     }
 
     @Override
@@ -219,18 +219,23 @@ public class AllSeerEntity extends Monster {
 
     @Override
     public boolean hurt(DamageSource source, float amount) {
+
+
         boolean creative = source.getEntity() instanceof Player p && p.isCreative();
 
         if (!creative) {
-            if (getShield() > 0 && source.getDirectEntity() instanceof Player) {
-                this.setShield(this.getShield() - amount);
-                return false;
+            if (getShield() <= 0 && source.getDirectEntity() instanceof Player) {
+                return true;
             }
             if (getShield() > 0 && source.getDirectEntity() instanceof AngelProjectileEntity) {
                 this.setShield(this.getShield() - amount);
                 return false;
             }
+        } else {
+            this.setShield(this.getShield() - amount);
+            return super.hurt(source, amount);
         }
+
 
         boolean result = source.getEntity() instanceof Player;
 
@@ -244,10 +249,11 @@ public class AllSeerEntity extends Monster {
         return result;
     }
 
+
     public static AttributeSupplier.Builder createAttributes() {
         return Mob.createLivingAttributes()
-                .add(HolyhellAttributes.MAX_SEER_SHIELD, 50)
-                .add(Attributes.MAX_HEALTH, 50)
+                .add(HolyhellAttributes.MAX_SEER_SHIELD, 400)
+                .add(Attributes.MAX_HEALTH, 400)
                 .add(Attributes.MOVEMENT_SPEED, 0.2f)
                 .add(Attributes.ARMOR, 1.3f)
                 .add(Attributes.ATTACK_DAMAGE, 2)
