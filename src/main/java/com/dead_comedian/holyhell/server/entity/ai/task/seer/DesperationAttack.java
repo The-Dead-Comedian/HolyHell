@@ -45,6 +45,9 @@ public class DesperationAttack extends Behavior<AllSeerEntity> {
     protected void tick(ServerLevel level, AllSeerEntity owner, long gameTime) {
         super.tick(level, owner, gameTime);
         if (spawned) return;
+        if (owner.blockPosition().getY() > 14) {
+            owner.moveTo(owner.blockPosition().getX(), owner.blockPosition().getY() - 1, owner.blockPosition().getZ());
+        }
 
         List<Player> players = owner.getBrain().getMemory(MemoryModuleType.NEAREST_PLAYERS).orElse(List.of());
         if (players.isEmpty()) return;
@@ -71,7 +74,9 @@ public class DesperationAttack extends Behavior<AllSeerEntity> {
         super.stop(level, entity, gameTime);
 
         Brain<AllSeerEntity> brain = entity.getBrain();
-
+        if (entity.blockPosition().getY() < 25) {
+            entity.moveTo(entity.blockPosition().getX(), entity.blockPosition().getY() + 1, entity.blockPosition().getZ());
+        }
         if (brain.getMemory(HolyHellMemoryModules.ENERGY.get()).isPresent()) {
 
             brain.eraseMemory(HolyHellMemoryModules.ENERGY.get());

@@ -78,12 +78,12 @@ public class BeamAttack extends Behavior<AllSeerEntity> {
             double z = owner.getZ() + Math.sin(angle) * radius;
 
             LightBeamEntity beam = new LightBeamEntity(HolyHellEntities.LIGHTBEAM.get(), level, owner);
-            beam.moveTo(x, owner.getY() - 11, z, 0, 0);
+            beam.moveTo(x, 12, z, 0, 0);
 
             beam.setXRot((float) angle);
 
             double speed = 0.5 * owner.getBrain().getMemory(HolyHellMemoryModules.PHASE.get()).get();
-            beam.moveTo(owner.getX() + Math.cos(angle) * radius, owner.getY() - 11,
+            beam.moveTo(owner.getX() + Math.cos(angle) * radius, 12,
                     owner.getZ() + Math.sin(angle) * radius, 0, 0);
             beam.setDeltaMovement(Math.cos(angle) * speed, 0, Math.sin(angle) * speed);
             level.addFreshEntity(beam);
