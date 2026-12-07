@@ -19,14 +19,6 @@ public class HolyGrailItem extends SwordItem {
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand usedHand) {
-
-        if (player.getItemInHand(usedHand).get(HolyhellDataComps.GRAIL_LEVEL) != null &&
-                player.getItemInHand(usedHand).get(HolyhellDataComps.GRAIL_LEVEL) >= 3) {
-
-
-        }
-
-
         return super.use(level, player, usedHand);
     }
 }

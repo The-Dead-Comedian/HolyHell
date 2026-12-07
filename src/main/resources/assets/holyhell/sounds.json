@@ -274,5 +274,11 @@
   "sounds": [
     "holyhell:coffin_charge"
   ]
+},
+  "grail_knighting": {
+  "subtitle": "sounds.holyhell.grail_knighting",
+  "sounds": [
+    "holyhell:grail_knighting"
+  ]
 }
 }

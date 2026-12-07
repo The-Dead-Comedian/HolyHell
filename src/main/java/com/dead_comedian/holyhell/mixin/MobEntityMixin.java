@@ -1,7 +1,9 @@
 package com.dead_comedian.holyhell.mixin;
 
 import com.dead_comedian.holyhell.server.registries.HolyHellAttachments;
+import com.dead_comedian.holyhell.server.registries.HolyHellSounds;
 import com.dead_comedian.holyhell.server.registries.HolyhellDataComps;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.*;
@@ -30,6 +32,8 @@ public abstract class MobEntityMixin extends LivingEntity {
                 monster.setData(HolyHellAttachments.KNIGHTER, player.getStringUUID());
                 player.getCooldowns().addCooldown(player.getItemInHand(hand).getItem(), 30);
                 player.getItemInHand(hand).set(HolyhellDataComps.GRAIL_LEVEL, 0);
+                
+                player.level().playSound(player, player.getX(), player.getY(), player.getZ(), HolyHellSounds.GRAIL_KNIGHTING.get(), SoundSource.PLAYERS);
             }
 
         }

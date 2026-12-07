@@ -21,6 +21,8 @@ public class HolyHellSounds {
 
     public static final Supplier<SoundEvent> HOLY_SHIELD_BLOCK = registerSoundEvents("holy_shield_block");
 
+    public static final Supplier<SoundEvent> GRAIL_KNIGHTING = registerSoundEvents("grail_knighting");
+
     public static final Supplier<SoundEvent> RINGS_HOLD = registerSoundEvents("rings_hold");
     public static final Supplier<SoundEvent> RINGS_INTRO = registerSoundEvents("rings_intro");
 
