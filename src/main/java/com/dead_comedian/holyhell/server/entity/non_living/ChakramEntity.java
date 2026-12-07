@@ -83,7 +83,7 @@ public class ChakramEntity extends AbstractArrow {
         if ((this.dealtDamage || this.isNoPhysics()) && entity != null) {
             if (!this.isAcceptibleReturnOwner()) {
                 if (!this.level().isClientSide && this.pickup == Pickup.ALLOWED) {
-                    this.spawnAtLocation(this.getPickupItem(), 0.1F);
+                    this.spawnAtLocation(this.getPickupItem().copyWithCount(1), 0.1F);
                 }
 
                 this.discard();
@@ -212,11 +212,11 @@ public class ChakramEntity extends AbstractArrow {
     }
 
     protected boolean tryPickup(Player player) {
-        return super.tryPickup(player) || this.isNoPhysics() && this.ownedBy(player) && player.getInventory().add(this.getPickupItem());
+        return  this.isNoPhysics() && this.ownedBy(player) && player.getInventory().add(this.getPickupItem().copyWithCount(1));
     }
 
     public ItemStack getWeaponItem() {
-        return new ItemStack(HolyHellItems.CHAKRAM.get(), 1);
+        return new ItemStack(HolyHellItems.CHAKRAM.get());
     }
 
     public void readAdditionalSaveData(CompoundTag compound) {
@@ -241,6 +241,6 @@ public class ChakramEntity extends AbstractArrow {
 
     @Override
     protected ItemStack getDefaultPickupItem() {
-        return new ItemStack(HolyHellItems.CHAKRAM.get());
+        return new ItemStack(HolyHellItems.BLINDING_BOMB.get());
     }
 }

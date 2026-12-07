@@ -79,10 +79,6 @@ public class ChakramItem extends Item implements ProjectileItem {
                 chakram.pickup = AbstractArrow.Pickup.CREATIVE_ONLY;
             }
 
-//
-//            for (Holder<Enchantment> e : this.components().get(DataComponents.ENCHANTMENTS).keySet()){
-//                if(e.equals(leve))
-//            }
 
                 if (stack.getComponents().get(DataComponents.ENCHANTMENTS).getLevel(level.holderOrThrow(HolyHellEnchantments.REBOUND)) != 0) {
                 chakram.getEntityData().set(ChakramEntity.REBOUND_LEVEL, stack.getComponents().get(DataComponents.ENCHANTMENTS).getLevel(level.holderOrThrow(HolyHellEnchantments.REBOUND)));
