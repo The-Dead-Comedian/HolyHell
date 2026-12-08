@@ -2,7 +2,9 @@ package com.dead_comedian.holyhell.server.entity;
 
 import com.dead_comedian.holyhell.server.entity.ai.AllSeerAi;
 import com.dead_comedian.holyhell.server.entity.non_living.AngelProjectileEntity;
+import com.dead_comedian.holyhell.server.entity.non_living.Grail;
 import com.dead_comedian.holyhell.server.entity.non_living.LightArrowEntity;
+import com.dead_comedian.holyhell.server.registries.HolyHellEntities;
 import com.dead_comedian.holyhell.server.registries.HolyHellItems;
 import com.dead_comedian.holyhell.server.registries.HolyHellMemoryModules;
 import com.dead_comedian.holyhell.server.registries.HolyhellAttributes;
@@ -38,6 +40,7 @@ import net.neoforged.neoforge.fluids.FluidType;
 
 import java.util.Comparator;
 import java.util.List;
+import java.util.Set;
 
 public class AllSeerEntity extends Monster {
 
@@ -146,10 +149,37 @@ public class AllSeerEntity extends Monster {
     protected InteractionResult mobInteract(Player player, InteractionHand hand) {
         if (player.getItemInHand(hand).isEmpty() && !isViolent()) {
             if (!player.level().isClientSide()) {
-                player.addItem(new ItemStack(HolyHellItems.HOLY_GRAIL.get(), 1));
+//                player.addItem(new ItemStack(HolyHellItems.HOLY_GRAIL.get(), 1));
                 ServerLevel targetLevel = player.level().getServer().getLevel(Level.END);
                 if (targetLevel != null) {
-                    player.teleportTo(265, 12, 312);
+                    Grail grail = new Grail(HolyHellEntities.GRAIL.get(), level());
+                    switch (level().getRandom().nextIntBetweenInclusive(1, 12) % 4) {
+                        case 0:
+                            player.teleportTo((ServerLevel) level(), 284, 12, 292, Set.of(), 45, 0);
+                            grail.moveTo(282, 12, 294);
+
+                            level().addFreshEntity(grail);
+                            break;
+                        case 1:
+                            player.teleportTo((ServerLevel) level(), 284, 12, 331, Set.of(), 135, 0);
+                            grail.moveTo(282, 12, 329);
+
+                            level().addFreshEntity(grail);
+                            break;
+                        case 2:
+                            player.teleportTo((ServerLevel) level(), 245, 12, 331, Set.of(), -135, 0);
+                            grail.moveTo(247, 12, 329);
+
+                            level().addFreshEntity(grail);
+                            break;
+                        case 3:
+                            player.teleportTo((ServerLevel) level(), 245, 12, 292, Set.of(), -45, 0);
+
+                            grail.moveTo(247, 12, 294);
+
+                            level().addFreshEntity(grail);
+                            break;
+                    }
                 }
 
             }

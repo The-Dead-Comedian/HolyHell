@@ -90,6 +90,9 @@ public class HolyHellEntities {
     public static final Supplier<EntityType<Telegraph>> TELEGRAPH =
             ENTITY_TYPES.register("telegraph", () -> EntityType.Builder.<Telegraph>of(Telegraph::new, MobCategory.MISC)
                     .sized(1F, 2F).build("telegraph"));
+    public static final Supplier<EntityType<Grail>> GRAIL =
+            ENTITY_TYPES.register("grail", () -> EntityType.Builder.<Grail>of(Grail::new, MobCategory.MISC)
+                    .sized(1F, 2F).build("grail"));
 
 
     public static void register(IEventBus eventBus) {

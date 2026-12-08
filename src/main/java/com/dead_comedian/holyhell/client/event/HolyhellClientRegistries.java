@@ -25,6 +25,7 @@ import com.dead_comedian.holyhell.particle.locator.PeacefulLocatorParticle;
 import com.dead_comedian.holyhell.particle.locator.PlayerLocatorParticle;
 import com.dead_comedian.holyhell.particle.stun_particles.StunParticle1;
 import com.dead_comedian.holyhell.particle.stun_particles.StunParticle2;
+import com.dead_comedian.holyhell.server.entity.non_living.Grail;
 import com.dead_comedian.holyhell.server.registries.HolyHellBlockEntities;
 import com.dead_comedian.holyhell.server.registries.HolyHellKeyBinds;
 import com.dead_comedian.holyhell.server.registries.HolyHellModelLayers;
@@ -100,6 +101,7 @@ public class HolyhellClientRegistries {
         event.registerLayerDefinition(HolyHellModelLayers.FIREBALL, FireballModel::createBodyLayer);
         event.registerLayerDefinition(HolyHellModelLayers.TELEGRAPH, TelegraphModel::createBodyLayer);
         event.registerLayerDefinition(HolyHellModelLayers.LIGHT_ARROW, LightArrowModel::createBodyLayer);
+        event.registerLayerDefinition(HolyHellModelLayers.GRAIL, GrailModel::createBodyLayer);
 
         event.registerLayerDefinition(HolyHellModelLayers.ALL_SEER, AllSeerModel::createBodyLayer);
 

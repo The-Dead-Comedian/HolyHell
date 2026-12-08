@@ -7,6 +7,7 @@ import com.dead_comedian.holyhell.networking.ServerboundTpToAngelPacket;
 import com.dead_comedian.holyhell.server.data.StatueData;
 import com.dead_comedian.holyhell.server.entity.*;
 import com.dead_comedian.holyhell.server.entity.non_living.GlobularDomeEntity;
+import com.dead_comedian.holyhell.server.entity.non_living.Grail;
 import com.dead_comedian.holyhell.server.registries.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -363,6 +364,7 @@ public class HolyHellEventBusEvents {
     @SubscribeEvent
     public static void registerAttributes(EntityAttributeCreationEvent event) {
         event.put(HolyHellEntities.ANGEL.get(), AngelEntity.createAttributes().build());
+        event.put(HolyHellEntities.GRAIL.get(), Grail.createAttributes().build());
         event.put(HolyHellEntities.ALL_SEER.get(), AllSeerEntity.createAttributes().build());
         event.put(HolyHellEntities.BAB_ONE.get(), BabOneEntity.createAttributes().build());
         event.put(HolyHellEntities.BAB_TWO.get(), BabTwoEntity.createAttributes().build());
