@@ -31,8 +31,6 @@ public class HereticEntity extends Monster {
 
     public final AnimationState attackAnimationState = new AnimationState();
     public int attackAnimationTimeout = 0;
-    int tick1;
-
     //////////
     // MISC //
     //////////

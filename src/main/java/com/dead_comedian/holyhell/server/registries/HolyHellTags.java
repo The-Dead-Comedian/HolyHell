@@ -27,6 +27,11 @@ public class HolyHellTags {
         public static final TagKey<EntityType<?>> BOSS =
                 createTag("boss");
 
+        public static final TagKey<EntityType<?>> ANGELS =
+                createTag("angels");
+
+
+
         private static TagKey<EntityType<?>> createTag(String name) {
             return TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(HolyHell.MOD_ID, name));
         }

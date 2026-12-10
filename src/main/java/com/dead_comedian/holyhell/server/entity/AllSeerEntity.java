@@ -4,10 +4,7 @@ import com.dead_comedian.holyhell.server.entity.ai.AllSeerAi;
 import com.dead_comedian.holyhell.server.entity.non_living.AngelProjectileEntity;
 import com.dead_comedian.holyhell.server.entity.non_living.Grail;
 import com.dead_comedian.holyhell.server.entity.non_living.LightArrowEntity;
-import com.dead_comedian.holyhell.server.registries.HolyHellEntities;
-import com.dead_comedian.holyhell.server.registries.HolyHellItems;
-import com.dead_comedian.holyhell.server.registries.HolyHellMemoryModules;
-import com.dead_comedian.holyhell.server.registries.HolyhellAttributes;
+import com.dead_comedian.holyhell.server.registries.*;
 import com.mojang.serialization.Dynamic;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -257,7 +254,7 @@ public class AllSeerEntity extends Monster {
             if (getShield() <= 0 && source.getDirectEntity() instanceof Player) {
                 return true;
             }
-            if (getShield() > 0 && source.getDirectEntity() instanceof AngelProjectileEntity) {
+            if (getShield() > 0 && source.getEntity().getType().is(HolyHellTags.Entities.ANGELS)) {
                 this.setShield(this.getShield() - amount);
                 return false;
             }
