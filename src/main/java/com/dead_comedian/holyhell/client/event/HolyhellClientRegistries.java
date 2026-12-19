@@ -1,5 +1,6 @@
 package com.dead_comedian.holyhell.client.event;
 
+import com.dead_comedian.holyhell.ClientConfig;
 import com.dead_comedian.holyhell.HolyHell;
 import com.dead_comedian.holyhell.HolyHellModClient;
 import com.dead_comedian.holyhell.client.model.entity.*;
@@ -74,9 +75,9 @@ public class HolyhellClientRegistries {
         List<Telegraph> list = level.getEntitiesOfClass(Telegraph.class, player.getBoundingBox().inflate(15), Telegraph::getFlag);
 
         if (!list.isEmpty()) {
-            event.setRoll(event.getRoll() + player.level().getRandom().nextFloat() * 2);
-            event.setPitch(event.getPitch() + player.level().getRandom().nextFloat() * 2);
-            event.setYaw(event.getYaw() + player.level().getRandom().nextFloat() * 2);
+            event.setRoll(event.getRoll() + player.level().getRandom().nextFloat() * ClientConfig.SCREENSHAKE.get().floatValue());
+            event.setPitch(event.getPitch() + player.level().getRandom().nextFloat() * ClientConfig.SCREENSHAKE.get().floatValue());
+            event.setYaw(event.getYaw() + player.level().getRandom().nextFloat() * ClientConfig.SCREENSHAKE.get().floatValue());
             list.removeIf(Telegraph::isAlive);
         }
     }

@@ -1,5 +1,6 @@
 package com.dead_comedian.holyhell.server.effect;
 
+import com.dead_comedian.holyhell.ClientConfig;
 import com.dead_comedian.holyhell.server.entity.ai.ConfusionAggroGoal;
 import com.dead_comedian.holyhell.server.registries.HolyHellSounds;
 import net.minecraft.sounds.SoundSource;
@@ -22,8 +23,8 @@ public class ConfusionEffect extends MobEffect {
     public void onEffectAdded(LivingEntity livingEntity, int amplifier) {
         super.onEffectAdded(livingEntity, amplifier);
 
-        if(livingEntity instanceof Player){
-            livingEntity.level().playSound(null, livingEntity.blockPosition(),HolyHellSounds.FLASHBANG.get(),SoundSource.PLAYERS,0.4F,1);
+        if (livingEntity instanceof Player) {
+            livingEntity.level().playSound(null, livingEntity.blockPosition(), HolyHellSounds.FLASHBANG.get(), SoundSource.PLAYERS, 0.4F * ClientConfig.BOMB_SOUND.get().floatValue(), 1);
         }
 
         if (livingEntity instanceof Mob) {

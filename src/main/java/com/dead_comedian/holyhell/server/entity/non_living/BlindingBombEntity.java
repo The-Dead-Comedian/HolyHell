@@ -1,5 +1,6 @@
 package com.dead_comedian.holyhell.server.entity.non_living;
 
+import com.dead_comedian.holyhell.ClientConfig;
 import com.dead_comedian.holyhell.server.registries.*;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
@@ -85,7 +86,7 @@ public class BlindingBombEntity extends ThrowableItemProjectile {
                 i.addEffect(new MobEffectInstance(HolyHellEffects.CONFUSION, 200, 1));
                 if (i instanceof Player player) {
                     player.setData(HolyHellAttachments.FLASHBANG, true);
-                    player.level().playSound(null, player.blockPosition(),HolyHellSounds.FLASHBANG.get(),SoundSource.PLAYERS,0.4F,1);
+                    player.level().playSound(null, player.blockPosition(), HolyHellSounds.FLASHBANG.get(), SoundSource.PLAYERS, 0.4F * ClientConfig.BOMB_SOUND.get().floatValue(), 1);
                 }
 
             }

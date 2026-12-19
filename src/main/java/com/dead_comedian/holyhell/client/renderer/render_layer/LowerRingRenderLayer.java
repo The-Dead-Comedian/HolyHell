@@ -55,33 +55,31 @@ public class LowerRingRenderLayer<T extends LivingEntity> extends RenderLayer<T,
 
         if (livingEntity.getData(HolyHellAttachments.RENDER_RINGS)) {
 
-            if (ClientConfig.RING_SIZE != null) {
-                poseStack.pushPose();
-                poseStack.scale(ClientConfig.RING_SIZE.get().floatValue(), ClientConfig.RING_SIZE.get().floatValue(), ClientConfig.RING_SIZE.get().floatValue());
-                poseStack.popPose();
-            }
+            float n = j * (float) (-11);
 
             poseStack.pushPose();
-            float n = j * (float) (-11);
             poseStack.mulPose(Axis.YP.rotationDegrees(-n));
-
+            poseStack.scale(ClientConfig.RING_SIZE.get().floatValue(),ClientConfig.RING_SIZE.get().floatValue(),ClientConfig.RING_SIZE.get().floatValue());
             this.bb_main1.render(poseStack, vertexConsumer, -1572864, OverlayTexture.NO_OVERLAY);
             poseStack.popPose();
 
             poseStack.pushPose();
             poseStack.mulPose(Axis.YP.rotationDegrees(n));
+            poseStack.scale(ClientConfig.RING_SIZE.get().floatValue(),ClientConfig.RING_SIZE.get().floatValue(),ClientConfig.RING_SIZE.get().floatValue());
             this.bb_main.render(poseStack, vertexConsumer, -1572864, OverlayTexture.NO_OVERLAY);
             poseStack.popPose();
 
+            float n1 = j * (float) (-11);
 
             poseStack.pushPose();
-            float n1 = j * (float) (-11);
             poseStack.mulPose(Axis.YP.rotationDegrees(-n1));
+            poseStack.scale(ClientConfig.RING_SIZE.get().floatValue(),ClientConfig.RING_SIZE.get().floatValue(),ClientConfig.RING_SIZE.get().floatValue());
             this.bb_main1.render(poseStack, vertexConsumerProvider.getBuffer(RenderType.eyes(TEXTURE)), 1572864, OverlayTexture.NO_OVERLAY);
             poseStack.popPose();
 
             poseStack.pushPose();
             poseStack.mulPose(Axis.YP.rotationDegrees(n1));
+            poseStack.scale(ClientConfig.RING_SIZE.get().floatValue(),ClientConfig.RING_SIZE.get().floatValue(),ClientConfig.RING_SIZE.get().floatValue());
             this.bb_main.render(poseStack, vertexConsumerProvider.getBuffer(RenderType.eyes(TEXTURE)), 1572864, OverlayTexture.NO_OVERLAY);
             poseStack.popPose();
 

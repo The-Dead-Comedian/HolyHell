@@ -1,6 +1,7 @@
 package com.dead_comedian.holyhell.server.event;
 
 
+import com.dead_comedian.holyhell.ClientConfig;
 import com.dead_comedian.holyhell.HolyHell;
 import com.dead_comedian.holyhell.client.event.EndTextOverlay;
 import com.dead_comedian.holyhell.networking.ServerboundTpToAngelPacket;
@@ -187,7 +188,7 @@ public class HolyHellEventBusEvents {
             MobEffectInstance effect = player.getEffect(HolyHellEffects.DIVINE_PROTECTION);
             if (effect.getDuration() > 3.5 * 20) {
                 if (player.tickCount % 70 == 1) {
-                    player.level().playSound((Player) null, player.blockPosition(), HolyHellSounds.RINGS_HOLD.get(), SoundSource.PLAYERS, 0.2f, 1);
+                    player.level().playSound((Player) null, player.blockPosition(), HolyHellSounds.RINGS_HOLD.get(), SoundSource.PLAYERS, 0.2f * ClientConfig.RING_SOUND.get().floatValue(), 1);
                 }
             }
         }

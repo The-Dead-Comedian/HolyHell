@@ -116,7 +116,6 @@ public class JudgementSpearEntity extends AbstractArrow {
     public void tick() {
 
         super.tick();
-        System.out.println(cooldown);
         if (cooldown-- <= 0) {
             this.discard();
         }

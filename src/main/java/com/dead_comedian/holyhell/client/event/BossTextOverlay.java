@@ -36,7 +36,6 @@ public class BossTextOverlay {
 
 
         pluhTimer += tick;
-        System.out.println(tick);
 
         if (pluhTimer > 50) {
             RenderSystem.disableDepthTest();
