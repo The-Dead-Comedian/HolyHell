@@ -8,7 +8,11 @@ import com.dead_comedian.holyhell.server.data.StatueData;
 import com.dead_comedian.holyhell.server.entity.*;
 import com.dead_comedian.holyhell.server.entity.non_living.GlobularDomeEntity;
 import com.dead_comedian.holyhell.server.entity.non_living.Grail;
+import com.dead_comedian.holyhell.server.entity.non_living.LightBeamEntity;
+import com.dead_comedian.holyhell.server.entity.non_living.Telegraph;
 import com.dead_comedian.holyhell.server.registries.*;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -45,6 +49,7 @@ import net.neoforged.neoforge.event.entity.living.LivingShieldBlockEvent;
 import net.neoforged.neoforge.event.entity.player.CriticalHitEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
+import net.neoforged.neoforge.event.tick.LevelTickEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.registries.DataPackRegistryEvent;
@@ -77,6 +82,39 @@ public class HolyHellEventBusEvents {
                 double d1 = targetEntity.getZ() - entity.getZ();
                 double d2 = Math.max(d0 * d0 + d1 * d1, 0.001);
                 targetEntity.push(d0 / d2 * 4.0, 0.2, d1 / d2 * 4.0);
+            }
+        }
+    }
+
+
+    @SubscribeEvent
+    public static void spawnSeer(LevelTickEvent.Pre event) {
+
+        for (Player player : event.getLevel().players()) {
+            if (player.level().dimension() == HolyHellDimensions.ANGEL && !player.level().getData(HolyHellAttachments.HAS_BOSS.get())) {
+                if (player.getX() >= 251 && player.getX() <= 278) {
+                    if (player.getZ() >= 298 && player.getZ() <= 325) {
+                        AllSeerEntity allSeerEntity = new AllSeerEntity(HolyHellEntities.ALL_SEER.get(), player.level());
+                        allSeerEntity.moveTo(265, 20, 312);
+                        allSeerEntity.setViolent(true);
+
+
+                        Telegraph telegraph = new Telegraph(HolyHellEntities.TELEGRAPH.get(), event.getLevel(), allSeerEntity, true);
+                        telegraph.moveTo(265, 15, 312);
+                        player.level().addFreshEntity(telegraph);
+
+
+                        LightBeamEntity lightBeamEntity = new LightBeamEntity(HolyHellEntities.LIGHTBEAM.get(), event.getLevel(), allSeerEntity, true);
+                        lightBeamEntity.moveTo(265, 12, 312);
+                        player.level().addFreshEntity(lightBeamEntity);
+                        if (player.level().isClientSide()) {
+                            player.setData(HolyHellAttachments.SEER_TEXT.get(), true);
+                        }
+
+                        player.level().setData(HolyHellAttachments.HAS_BOSS.get(), true);
+
+                    }
+                }
             }
         }
     }
@@ -159,7 +197,7 @@ public class HolyHellEventBusEvents {
 
         player.setData(HolyHellAttachments.RENDER_RINGS, player.hasEffect(HolyHellEffects.DIVINE_PROTECTION));
 
-        if (player.hasEffect(HolyHellEffects.DIVINE_PROTECTION_COOLDOWN)){
+        if (player.hasEffect(HolyHellEffects.DIVINE_PROTECTION_COOLDOWN)) {
             cooldown++;
             player.setData(HolyHellAttachments.RENDER_RINGS_BREAK, cooldown <= 20);
 
@@ -250,7 +288,7 @@ public class HolyHellEventBusEvents {
         }
 
 
-        if(player.getY() < -10 && level.dimension()==HolyHellDimensions.ANGEL){
+        if (player.getY() < -10 && level.dimension() == HolyHellDimensions.ANGEL) {
             player.teleportTo(-10.5, 126, 11.5);
         }
     }

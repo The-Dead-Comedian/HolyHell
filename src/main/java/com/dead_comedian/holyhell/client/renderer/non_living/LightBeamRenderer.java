@@ -4,8 +4,10 @@ package com.dead_comedian.holyhell.client.renderer.non_living;
 import com.dead_comedian.holyhell.HolyHell;
 import com.dead_comedian.holyhell.client.model.entity.non_living.JudgementSpearModel;
 import com.dead_comedian.holyhell.client.model.entity.non_living.LightBeamModel;
+import com.dead_comedian.holyhell.server.entity.AllSeerEntity;
 import com.dead_comedian.holyhell.server.entity.non_living.JudgementSpearEntity;
 import com.dead_comedian.holyhell.server.entity.non_living.LightBeamEntity;
+import com.dead_comedian.holyhell.server.entity.non_living.Telegraph;
 import com.dead_comedian.holyhell.server.registries.HolyHellModelLayers;
 import com.dead_comedian.holyhell.server.registries.HolyHellRenderTypes;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -70,17 +72,19 @@ public class LightBeamRenderer extends EntityRenderer<LightBeamEntity> {
 
         PoseStack.Pose pose = poseStack.last();
 
-
-        for (float y2 = 0F; y2 < length; y2 += SEGMENT_HEIGHT ) {
-            poseStack.pushPose();
-            float n = y2 % 2 == 0 ? -(entity.tickCount * (float) (-11)) : entity.tickCount * (float) (-11);
-            poseStack.scale(0.9f, 0.9f, 0.9f);
-            poseStack.mulPose(Axis.YP.rotationDegrees(-n));
-            poseStack.translate(0, y2, 0);
-            this.bb_main1.render(poseStack, vc1, packedLight, OverlayTexture.NO_OVERLAY);
-            poseStack.popPose();
+        if (!entity.getFlag()) {
+            for (float y2 = 0F; y2 < length; y2 += SEGMENT_HEIGHT) {
+                poseStack.pushPose();
+                float n = y2 % 2 == 0 ? -(entity.tickCount * (float) (-11)) : entity.tickCount * (float) (-11);
+                poseStack.scale(0.9f, 0.9f, 0.9f);
+                poseStack.mulPose(Axis.YP.rotationDegrees(-n));
+                poseStack.translate(0, y2, 0);
+                this.bb_main1.render(poseStack, vc1, packedLight, OverlayTexture.NO_OVERLAY);
+                poseStack.popPose();
+            }
         }
-        VertexConsumer vc = buffer.getBuffer(HolyHellRenderTypes.NO_SHADE_TRANSLUCENT);
+        VertexConsumer vc = buffer.getBuffer(RenderType.eyes(TEXTURE1));
+
         for (float y0 = 0F; y0 < length; y0 += SEGMENT_HEIGHT) {
             float y1 = Math.min(y0 + SEGMENT_HEIGHT, length);
             float frac = (y1 - y0) / SEGMENT_HEIGHT;
@@ -88,11 +92,13 @@ public class LightBeamRenderer extends EntityRenderer<LightBeamEntity> {
             float vBottom = SIDE_1;
             float vTop = SIDE_1 - (SIDE_1 - SIDE_0) * frac;
 
+            float half = entity.getUUId().isPresent() ? HALF * (entity.getFlag() ? 15 - entity.tickCount / 5f : 1) : HALF;
 
-            face(vc, pose, -HALF, -HALF, HALF, -HALF, 14, 28, 0, 0, -1, y0, y1, vTop, vBottom); // north
-            face(vc, pose, HALF, -HALF, HALF, HALF, 28, 42, 1, 0, 0, y0, y1, vTop, vBottom); // east
-            face(vc, pose, HALF, HALF, -HALF, HALF, 42, 56, 0, 0, 1, y0, y1, vTop, vBottom); // south
-            face(vc, pose, -HALF, HALF, -HALF, -HALF, 0, 14, -1, 0, 0, y0, y1, vTop, vBottom); // west
+
+            face(vc, pose, -half, -half, half, -half, 14, 28, 0, 0, -1, y0, y1, vTop, vBottom); // north
+            face(vc, pose, half, -half, half, half, 28, 42, 1, 0, 0, y0, y1, vTop, vBottom); // east
+            face(vc, pose, half, half, -half, half, 42, 56, 0, 0, 1, y0, y1, vTop, vBottom); // south
+            face(vc, pose, -half, half, -half, -half, 0, 14, -1, 0, 0, y0, y1, vTop, vBottom); // west
         }
 
         super.render(entity, yaw, partialTick, poseStack, buffer, packedLight);

@@ -1,38 +1,65 @@
 package com.dead_comedian.holyhell.server.entity.non_living;
 
 import com.dead_comedian.holyhell.server.entity.AllSeerEntity;
-import com.dead_comedian.holyhell.server.registries.HolyHellMemoryModules;
+import net.minecraft.client.Minecraft;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
 
 import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
 
 public class LightBeamEntity extends Entity {
-    AllSeerEntity creator;
+    public AllSeerEntity creator;
 
-    private int startCooldown = 30;
+    private int startCooldown = this.getFlag() ? 0 : 30;
+
+    // REPRESENTS WHETHER THE ENTITY IS USED NORMALLY (FALSE) OR IS SUMMONED FOR THE BOSSFIGHT INTRO TO REMOVE REDUNDANT ENTITIES
+    private static final EntityDataAccessor<Boolean> FLAG = SynchedEntityData.defineId(LightBeamEntity.class, EntityDataSerializers.BOOLEAN);
+
+    private static final EntityDataAccessor<Optional<UUID>> UUID = SynchedEntityData.defineId(LightBeamEntity.class, EntityDataSerializers.OPTIONAL_UUID);
+
+    public void setFlag(boolean flag) {
+        this.entityData.set(FLAG, flag);
+    }
+
+    public boolean getFlag() {
+        return this.entityData.get(FLAG);
+    }
+
+    public void setUuid(Optional<UUID> uuid) {
+        this.entityData.set(UUID, uuid);
+    }
+
+    public Optional<UUID> getUUId() {
+        return this.entityData.get(UUID);
+    }
+
 
     public LightBeamEntity(EntityType<? extends Entity> entityType, Level level) {
         super(entityType, level);
     }
 
-    public LightBeamEntity(EntityType<? extends Entity> entityType, Level level, AllSeerEntity creator) {
+    public LightBeamEntity(EntityType<? extends Entity> entityType, Level level, AllSeerEntity creator, boolean flag) {
         super(entityType, level);
+        this.setFlag(flag);
+        this.setUuid(Optional.of(creator.getUUID()));
         this.creator = creator;
         this.noPhysics = false;
     }
 
     @Override
-    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+    public void defineSynchedData(SynchedEntityData.Builder builder) {
 
+        builder.define(FLAG, false);
+        builder.define(UUID, Optional.empty());
     }
 
     @Override
@@ -45,15 +72,18 @@ public class LightBeamEntity extends Entity {
 
     }
 
+    @Override
+    public boolean isNoGravity() {
+        return !this.getFlag();
+    }
 
     @Override
     public void tick() {
         super.tick();
+
         if (startCooldown-- <= 0) {
 
-            this.setPos(this.getX() + this.getDeltaMovement().x,
-                    this.getY() + this.getDeltaMovement().y,
-                    this.getZ() + this.getDeltaMovement().z);
+            this.setPos(this.getX() + this.getDeltaMovement().x, this.getY() + this.getDeltaMovement().y, this.getZ() + this.getDeltaMovement().z);
 
             if (this.level().isClientSide) return;
 

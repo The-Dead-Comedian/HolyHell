@@ -47,7 +47,8 @@ public class AllSeerRenderer extends MobRenderer<AllSeerEntity, AllSeerModel<All
 
     @Override
     public void render(AllSeerEntity entity, float pEntityYaw, float pPartialTicks, PoseStack pMatrixStack, MultiBufferSource pBuffer, int pPackedLight) {
-
-        super.render(entity, pEntityYaw, pPartialTicks, pMatrixStack, pBuffer, -1572864);
+        if (!entity.isInvisible()) {
+            super.render(entity, pEntityYaw, pPartialTicks, pMatrixStack, pBuffer, -1572864);
+        }
     }
 }

@@ -60,8 +60,6 @@ public class KamikazeExplosionParticle extends TextureSheetParticle {
     }
 
 
-
-
     public static class Provider implements ParticleProvider<SimpleParticleType> {
         private final SpriteSet spriteSet;
 
@@ -71,7 +69,7 @@ public class KamikazeExplosionParticle extends TextureSheetParticle {
 
         public Particle createParticle(SimpleParticleType particleType, ClientLevel level, double pX, double pY, double pZ,
                                        double pXSpeed, double pYSpeed, double pZSpeed) {
-            return new KamikazeExplosionParticle(level, pX, pY, pZ,  this.spriteSet, pXSpeed, pYSpeed, pZSpeed);
+            return new KamikazeExplosionParticle(level, pX, pY, pZ, this.spriteSet, pXSpeed, pYSpeed, pZSpeed);
         }
     }
 }

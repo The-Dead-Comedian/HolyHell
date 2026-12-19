@@ -4,6 +4,7 @@ import com.dead_comedian.holyhell.server.entity.ai.AllSeerAi;
 import com.dead_comedian.holyhell.server.entity.non_living.AngelProjectileEntity;
 import com.dead_comedian.holyhell.server.entity.non_living.Grail;
 import com.dead_comedian.holyhell.server.entity.non_living.LightArrowEntity;
+import com.dead_comedian.holyhell.server.entity.non_living.LightBeamEntity;
 import com.dead_comedian.holyhell.server.registries.*;
 import com.mojang.serialization.Dynamic;
 import net.minecraft.nbt.CompoundTag;
@@ -16,13 +17,11 @@ import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.BossEvent;
+import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.Brain;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -32,8 +31,10 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.fluids.FluidType;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.Comparator;
 import java.util.List;
@@ -47,6 +48,7 @@ public class AllSeerEntity extends Monster {
 
     private static final EntityDataAccessor<Float> SHIELD =
             SynchedEntityData.defineId(AllSeerEntity.class, EntityDataSerializers.FLOAT);
+
 
     private int shieldRechargeTimer = 200;
 
@@ -65,6 +67,7 @@ public class AllSeerEntity extends Monster {
     public float getShield() {
         return this.entityData.get(SHIELD);
     }
+
 
     private ServerBossEvent bossEvent = new ServerBossEvent(Component.translatable("boss.holyhell.all_seer"), BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.NOTCHED_6);
 
@@ -109,6 +112,7 @@ public class AllSeerEntity extends Monster {
     @Override
     public void tick() {
         super.tick();
+
         if (getShield() <= 0) {
             if (shieldRechargeTimer >= 0) {
                 shieldRechargeTimer--;
@@ -117,6 +121,18 @@ public class AllSeerEntity extends Monster {
                 setShield(400);
             }
         }
+    }
+
+    @Override
+    public void kill() {
+        this.level().setData(HolyHellAttachments.HAS_BOSS.get(), false);
+        super.kill();
+    }
+
+    @Override
+    public void die(DamageSource damageSource) {
+        this.level().setData(HolyHellAttachments.HAS_BOSS.get(), false);
+        super.die(damageSource);
     }
 
     @Override
@@ -146,6 +162,7 @@ public class AllSeerEntity extends Monster {
     protected InteractionResult mobInteract(Player player, InteractionHand hand) {
         if (player.getItemInHand(hand).isEmpty() && !isViolent()) {
             if (!player.level().isClientSide()) {
+
 //                player.addItem(new ItemStack(HolyHellItems.HOLY_GRAIL.get(), 1));
                 ServerLevel targetLevel = player.level().getServer().getLevel(Level.END);
                 if (targetLevel != null) {
@@ -250,8 +267,8 @@ public class AllSeerEntity extends Monster {
 
         boolean creative = source.getEntity() instanceof Player p && p.isCreative();
 
-        if (!creative) {
-            if (getShield() <= 0 && source.getDirectEntity() instanceof Player) {
+        if (!creative && source.getEntity() != null) {
+            if (getShield() <= 0 && source.getEntity() instanceof Player) {
                 return true;
             }
             if (getShield() > 0 && source.getEntity().getType().is(HolyHellTags.Entities.ANGELS)) {

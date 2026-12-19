@@ -40,7 +40,7 @@ public class WaveSpawner {
             };
 
 
-            Telegraph telegraph = new Telegraph(HolyHellEntities.TELEGRAPH.get(), level, mob);
+            Telegraph telegraph = new Telegraph(HolyHellEntities.TELEGRAPH.get(), level, mob, false);
 
             telegraph.moveTo(
                     spawnPos.getX() + 0.5,

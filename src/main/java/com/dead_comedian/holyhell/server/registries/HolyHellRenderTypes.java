@@ -34,7 +34,7 @@ public class HolyHellRenderTypes {
             false,
             false,
             RenderType.CompositeState.builder()
-                    .setCullState(RenderStateShard.NO_CULL)
+                    .setShaderState(RenderStateShard.RENDERTYPE_ENTITY_CUTOUT_NO_CULL_SHADER)
                     .setLightmapState(RenderStateShard.LIGHTMAP)
                     .setTransparencyState(RenderStateShard.TRANSLUCENT_TRANSPARENCY)
                     .setOverlayState(RenderStateShard.OVERLAY)

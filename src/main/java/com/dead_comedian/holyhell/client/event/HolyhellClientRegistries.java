@@ -25,25 +25,26 @@ import com.dead_comedian.holyhell.particle.locator.PeacefulLocatorParticle;
 import com.dead_comedian.holyhell.particle.locator.PlayerLocatorParticle;
 import com.dead_comedian.holyhell.particle.stun_particles.StunParticle1;
 import com.dead_comedian.holyhell.particle.stun_particles.StunParticle2;
-import com.dead_comedian.holyhell.server.entity.non_living.Grail;
+import com.dead_comedian.holyhell.server.entity.non_living.Telegraph;
 import com.dead_comedian.holyhell.server.registries.HolyHellBlockEntities;
 import com.dead_comedian.holyhell.server.registries.HolyHellKeyBinds;
 import com.dead_comedian.holyhell.server.registries.HolyHellModelLayers;
 import com.dead_comedian.holyhell.server.registries.HolyHellParticles;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.particle.AttackSweepParticle;
 import net.minecraft.client.renderer.ShaderInstance;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraft.client.resources.PlayerSkin;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
-import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
-import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
-import net.neoforged.neoforge.client.event.RegisterShadersEvent;
+import net.neoforged.neoforge.client.event.*;
 
 import java.io.IOException;
+import java.util.List;
 
 @EventBusSubscriber(modid = HolyHell.MOD_ID, value = Dist.CLIENT)
 public class HolyhellClientRegistries {
@@ -53,7 +54,7 @@ public class HolyhellClientRegistries {
     public static ShaderInstance NO_SHADE_TRANSLUCENT;
 
     @SubscribeEvent
-    public static void registerLayers(EntityRenderersEvent.AddLayers event) {
+    public static void layers(EntityRenderersEvent.AddLayers event) {
         for (PlayerSkin.Model skin : event.getSkins()) {
             PlayerRenderer renderer = event.getSkin(skin);
 
@@ -63,6 +64,20 @@ public class HolyhellClientRegistries {
                             event.getEntityModels()
                     )
             );
+        }
+    }
+
+    @SubscribeEvent
+    public static void layers(ViewportEvent.ComputeCameraAngles event) {
+        Player player = Minecraft.getInstance().player;
+        Level level = Minecraft.getInstance().level;
+        List<Telegraph> list = level.getEntitiesOfClass(Telegraph.class, player.getBoundingBox().inflate(15), Telegraph::getFlag);
+
+        if (!list.isEmpty()) {
+            event.setRoll(event.getRoll() + player.level().getRandom().nextFloat() * 2);
+            event.setPitch(event.getPitch() + player.level().getRandom().nextFloat() * 2);
+            event.setYaw(event.getYaw() + player.level().getRandom().nextFloat() * 2);
+            list.removeIf(Telegraph::isAlive);
         }
     }
 
@@ -79,7 +94,7 @@ public class HolyhellClientRegistries {
     }
 
     @SubscribeEvent
-    public static void registerLayers(RegisterKeyMappingsEvent event) {
+    public static void layers(RegisterKeyMappingsEvent event) {
         event.register(HolyHellKeyBinds.VISION_ABILITY_KEY);
     }
 

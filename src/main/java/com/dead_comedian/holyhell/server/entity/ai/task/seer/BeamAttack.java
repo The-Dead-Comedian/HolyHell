@@ -77,7 +77,7 @@ public class BeamAttack extends Behavior<AllSeerEntity> {
             double x = owner.getX() + Math.cos(angle) * radius;
             double z = owner.getZ() + Math.sin(angle) * radius;
 
-            LightBeamEntity beam = new LightBeamEntity(HolyHellEntities.LIGHTBEAM.get(), level, owner);
+            LightBeamEntity beam = new LightBeamEntity(HolyHellEntities.LIGHTBEAM.get(), level, owner, false);
             beam.moveTo(x, 12, z, 0, 0);
 
             beam.setXRot((float) angle);

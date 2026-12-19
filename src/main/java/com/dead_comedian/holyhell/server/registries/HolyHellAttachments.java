@@ -15,6 +15,14 @@ public class HolyHellAttachments {
     private static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES =
             DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, HolyHell.MOD_ID);
 
+    public static final Supplier<AttachmentType<Boolean>> HAS_BOSS = ATTACHMENT_TYPES.register(
+            "has_boss",
+            () -> AttachmentType.builder(() -> false)
+                    .serialize(Codec.BOOL)
+                    .sync(ByteBufCodecs.BOOL)
+                    .build()
+    );
+
     public static final Supplier<AttachmentType<String>> SHIELD_UUID = ATTACHMENT_TYPES.register(
             "shielded",
             () -> AttachmentType.builder(() -> "")
@@ -61,6 +69,13 @@ public class HolyHellAttachments {
     );
     public static final Supplier<AttachmentType<Boolean>> FLASHBANG = ATTACHMENT_TYPES.register(
             "flashbang",
+            () -> AttachmentType.builder(() -> false)
+                    .serialize(Codec.BOOL)
+                    .sync(ByteBufCodecs.BOOL)
+                    .build()
+    );
+    public static final Supplier<AttachmentType<Boolean>> SEER_TEXT = ATTACHMENT_TYPES.register(
+            "seer_text",
             () -> AttachmentType.builder(() -> false)
                     .serialize(Codec.BOOL)
                     .sync(ByteBufCodecs.BOOL)
